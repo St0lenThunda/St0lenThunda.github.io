@@ -1,0 +1,141 @@
+---
+/**
+ * @component HeroHeader
+ * @description High-impact cinematic hero banner with ASTP provenance pill,
+ * real-time portfolio statistics, and category filter segmented controls.
+ */
+interface Props {
+  categories: string[];
+  totalProjects: number;
+}
+
+const { categories, totalProjects } = Astro.props;
+---
+
+<header class="relative z-10 pt-16 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="flex flex-col items-center text-center space-y-6">
+    <!-- ASTP Provenance Pill Badge -->
+    <div
+      id="astp-hero-badge"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel cursor-pointer hover:border-cyan-400/60 transition-all duration-300 hover:scale-105 active:scale-95 group shadow-lg shadow-cyan-950/20"
+      role="button"
+      tabindex="0"
+      title="Click for celebratory fireworks!"
+    >
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+      <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-cyan-300 group-hover:text-cyan-200">
+        ⚡ ASTP • Another Stolen Thunda Product
+      </span>
+      <span class="text-xs bg-cyan-950/80 text-cyan-300 px-2 py-0.5 rounded-full border border-cyan-800/60 font-mono">
+        v2026
+      </span>
+    </div>
+
+    <!-- Main Title with Radiant Gradient -->
+    <div class="space-y-3 max-w-4xl">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
+        Systems, Craft & <br />
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 text-glow-cyan">
+          Tactile Engineering
+        </span>
+      </h1>
+      <p class="text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+        An interactive exhibition of production software, audio engines, offline-first tournament managers, and native instruments crafted under the Stolen Thunda banner.
+      </p>
+    </div>
+
+    <!-- Key Metrics Ribbon -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-3xl pt-2">
+      <div class="glass-panel p-4 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-cyan-500/30 transition-colors">
+        <span class="text-2xl sm:text-3xl font-black text-cyan-400 font-mono">{totalProjects}</span>
+        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Ingested Systems</span>
+      </div>
+      <div class="glass-panel p-4 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-purple-500/30 transition-colors">
+        <span class="text-2xl sm:text-3xl font-black text-purple-400 font-mono">100%</span>
+        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Local-First Physics</span>
+      </div>
+      <div class="glass-panel p-4 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-pink-500/30 transition-colors">
+        <span class="text-2xl sm:text-3xl font-black text-pink-400 font-mono">60 FPS</span>
+        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Canvas & GSAP</span>
+      </div>
+      <div class="glass-panel p-4 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-emerald-500/30 transition-colors">
+        <span class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">Zero</span>
+        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Cloud Friction</span>
+      </div>
+    </div>
+
+    <!-- Category Filter Controls (44px min hit-target compliant) -->
+    <nav class="w-full max-w-4xl pt-4" aria-label="Project Category Filter">
+      <div class="flex flex-wrap items-center justify-center gap-2 p-1.5 glass-panel rounded-2xl sm:rounded-full border border-white/10">
+        <button
+          type="button"
+          data-category="All"
+          class="category-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer bg-cyan-500 text-slate-950 font-semibold shadow-md shadow-cyan-500/30"
+        >
+          All Systems ({totalProjects})
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-category={cat}
+            class="category-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer text-slate-300 hover:text-white hover:bg-white/10 active:scale-95"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  // Trigger celebration on clicking the provenance badge
+  const badge = document.getElementById('astp-hero-badge');
+  badge?.addEventListener('click', () => {
+    confetti({
+      particleCount: 60,
+      spread: 70,
+      origin: { y: 0.25 },
+      colors: ['#06b6d4', '#a855f7', '#ec4899', '#ffffff'],
+    });
+  });
+
+  // Handle category filtering with dynamic card hiding/showing
+  const categoryButtons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
+  const bentoCards = document.querySelectorAll<HTMLElement>('.bento-project-card');
+
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      // Update button active state
+      categoryButtons.forEach((b) => {
+        b.classList.remove('bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/30');
+        b.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/10');
+      });
+
+      btn.classList.add('bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/30');
+      btn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/10');
+
+      const selectedCategory = btn.getAttribute('data-category');
+
+      // Filter bento grid cards
+      bentoCards.forEach((card) => {
+        const cardCategory = card.getAttribute('data-category');
+        if (selectedCategory === 'All' || cardCategory === selectedCategory) {
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            if (btn.getAttribute('data-category') === selectedCategory) {
+              card.style.display = 'none';
+            }
+          }, 200);
+        }
+      });
+    });
+  });
+</script>

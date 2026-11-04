@@ -1,0 +1,159 @@
+---
+/**
+ * @component ParticleCanvas
+ * @description High-performance interactive particle beam canvas.
+ * Renders an ambient network of electric nodes and connecting energy filaments
+ * that react smoothly to cursor proximity and touches.
+ */
+---
+
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+  <!-- Ambient background glow spots -->
+  <div class="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-cyan-500/10 blur-[140px] pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute top-[40%] -right-[15%] w-[50vw] h-[50vw] rounded-full bg-purple-600/10 blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 3s;"></div>
+  <div class="absolute -bottom-[20%] left-[20%] w-[55vw] h-[55vw] rounded-full bg-pink-500/10 blur-[160px] pointer-events-none animate-pulse-slow" style="animation-delay: 6s;"></div>
+
+  <!-- Interactive 2D particle canvas -->
+  <canvas id="particle-canvas" class="w-full h-full block opacity-70"></canvas>
+</div>
+
+<script>
+  /**
+   * Initializes the high-fps interactive particle system.
+   */
+  function initParticleCanvas(): void {
+    const canvas = document.getElementById('particle-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    interface Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      radius: number;
+      baseColor: string;
+      alpha: number;
+    }
+
+    const particles: Particle[] = [];
+    const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
+    const connectionDistance = 140;
+    const colors = ['#06b6d4', '#a855f7', '#ec4899', '#38bdf8'];
+
+    const mouse = {
+      x: -1000,
+      y: -1000,
+      radius: 160,
+    };
+
+    // Spawn particles with smooth random vectors
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        radius: Math.random() * 2 + 1,
+        baseColor: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.5 + 0.3,
+      });
+    }
+
+    // Handle cursor tracking
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    });
+
+    // Handle viewport resizing
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    /**
+     * Main animation loop rendering nodes and energy filaments.
+     */
+    function render(): void {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw particle nodes and compute repulsion
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        // Move particle
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Bounce off walls smoothly
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Interactive mouse repulsion
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < mouse.radius) {
+          const force = (mouse.radius - dist) / mouse.radius;
+          const angle = Math.atan2(dy, dx);
+          p.x -= Math.cos(angle) * force * 3;
+          p.y -= Math.sin(angle) * force * 3;
+        }
+
+        // Draw node
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.baseColor;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.baseColor;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Draw filament beams between nearby nodes
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const p1 = particles[i];
+          const p2 = particles[j];
+          const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+
+          if (dist < connectionDistance) {
+            const lineAlpha = (1 - dist / connectionDistance) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = '#06b6d4';
+            ctx.globalAlpha = lineAlpha;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    render();
+  }
+
+  // Initialize on load
+  if (document.readyState === 'complete') {
+    initParticleCanvas();
+  } else {
+    window.addEventListener('DOMContentLoaded', initParticleCanvas);
+  }
+</script>

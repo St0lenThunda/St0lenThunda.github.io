@@ -1,0 +1,61 @@
+---
+/**
+ * @layout Layout
+ * @description Master HTML layout for the Stolen Thunda Portfolio.
+ * Provides global typography, meta tags, interactive particle canvas background,
+ * and the deep-dive documentation dossier drawer.
+ */
+import '../styles/global.css';
+import ParticleCanvas from '../components/ParticleCanvas.astro';
+import DossierModal from '../components/DossierModal.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Stolen Thunda — Systems, Craft & Tactile Engineering Portfolio',
+  description = 'Interactive exhibition of production software, audio engines, offline-first tournament managers, and native instruments crafted under the Stolen Thunda banner.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#05070d" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://st0lenthunda.github.io/portfolio/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://st0lenthunda.github.io/portfolio/" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+  </head>
+  <body class="bg-[#05070d] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+    <!-- Ambient Interactive Particle & Beam Canvas -->
+    <ParticleCanvas />
+
+    <!-- Main Content Slot -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between">
+      <slot />
+    </div>
+
+    <!-- Deep-Dive Documentation Dossier Modal -->
+    <DossierModal />
+  </body>
+</html>

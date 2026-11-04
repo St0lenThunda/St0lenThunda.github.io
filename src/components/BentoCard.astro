@@ -1,0 +1,183 @@
+---
+/**
+ * @component BentoCard
+ * @description High-tactility 3D tilt bento grid card with cursor spotlight,
+ * interactive metrics, category tags, and direct dossier inspection triggers.
+ */
+import type { ProjectItem } from '../data/projects';
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+
+// Determine grid span based on featured status
+const gridSpanClass = project.featured
+  ? 'col-span-1 md:col-span-2 lg:col-span-2'
+  : 'col-span-1';
+---
+
+<article
+  class={`bento-project-card group relative flex flex-col justify-between p-6 sm:p-8 rounded-3xl glass-panel transition-all duration-300 ${gridSpanClass} will-change-transform border border-white/10 hover:border-cyan-400/50`}
+  data-project-id={project.id}
+  data-category={project.category}
+  style={`--accent: ${project.accentColor}; --glow: ${project.glowColor};`}
+>
+  <!-- Interactive radial spotlight highlight following the cursor -->
+  <div
+    class="spotlight-overlay absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    style="background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow), transparent 70%);"
+  ></div>
+
+  <!-- Ambient Card Header -->
+  <div class="relative z-10 space-y-4">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
+        <span
+          class="text-xs uppercase tracking-wider font-bold px-3 py-1 rounded-full border border-white/10 bg-white/5 text-slate-300"
+        >
+          {project.category}
+        </span>
+        <span
+          class="text-xs font-mono px-2.5 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 text-cyan-300"
+        >
+          {project.version}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <span
+          class="inline-block w-2 h-2 rounded-full"
+          style={`background-color: ${project.accentColor}; box-shadow: 0 0 8px ${project.accentColor};`}
+        ></span>
+        <span class="text-xs font-mono text-slate-400">{project.status}</span>
+      </div>
+    </div>
+
+    <!-- Title & Tagline -->
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+        {project.title}
+      </h2>
+      <p class="text-sm sm:text-base text-slate-300 font-medium mt-1">
+        {project.tagline}
+      </p>
+      <p class="text-xs text-cyan-400/90 font-mono mt-1">
+        ⚡ {project.badge}
+      </p>
+    </div>
+
+    <!-- Architectural Highlights -->
+    <div class="space-y-2 pt-2">
+      {project.highlights.map((h) => (
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+          <span class="text-cyan-400 text-sm mt-0.5 leading-none">▹</span>
+          <div>
+            <strong class="text-white font-semibold">{h.title}:</strong>{' '}
+            <span class="text-slate-400">{h.description}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Card Footer & Metrics Ribbon -->
+  <div class="relative z-10 mt-6 pt-6 border-t border-white/10 space-y-4">
+    <!-- Metrics Pills -->
+    <div class="grid grid-cols-3 gap-2 py-1">
+      {project.metrics.map((m) => (
+        <div class="bg-black/30 rounded-xl p-2.5 text-center border border-white/5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 truncate">{m.label}</div>
+          <div class="text-xs sm:text-sm font-bold font-mono text-cyan-300 truncate mt-0.5">{m.value}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Tech Stack Tags -->
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      {project.techStack.map((tech) => (
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/5">
+          {tech}
+        </span>
+      ))}
+    </div>
+
+    <!-- Actions & Links (44px Minimum Touch Target Compliant) -->
+    <div class="flex items-center justify-between gap-3 pt-2">
+      <button
+        type="button"
+        class="open-dossier-btn flex-1 min-h-[44px] px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500 hover:text-slate-950 hover:shadow-lg hover:shadow-cyan-500/30 active:scale-[0.98]"
+        data-project-id={project.id}
+      >
+        <span>Inspect Dossier & Docs</span>
+        <span class="text-base leading-none">→</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        {project.links.live && (
+          <a
+            href={project.links.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] min-w-[44px] px-3 py-2.5 rounded-xl glass-panel text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 flex items-center justify-center transition-all active:scale-95 text-xs font-semibold"
+            title="Open Live Website"
+          >
+            🌐 Live
+          </a>
+        )}
+        {project.links.github && (
+          <a
+            href={project.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] min-w-[44px] px-3 py-2.5 rounded-xl glass-panel text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 flex items-center justify-center transition-all active:scale-95 text-xs font-semibold"
+            title="View GitHub Repository"
+          >
+            🐙 Code
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  /**
+   * Applies realistic 3D perspective tilt physics to bento cards.
+   */
+  function setupBentoTilt(): void {
+    const cards = document.querySelectorAll<HTMLElement>('.bento-project-card');
+
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e: MouseEvent) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Set CSS variables for cursor spotlight
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        // Compute 3D rotation angles (-6 to +6 degrees max for subtle sleekness)
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+  }
+
+  // Attach on document ready
+  if (document.readyState === 'complete') {
+    setupBentoTilt();
+  } else {
+    window.addEventListener('DOMContentLoaded', setupBentoTilt);
+  }
+</script>

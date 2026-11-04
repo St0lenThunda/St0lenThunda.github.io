@@ -1,0 +1,71 @@
+---
+/**
+ * @page index.astro
+ * @description Main entry page for the Stolen Thunda Bento Studio portfolio.
+ * Showcases ingested projects with 3D tilt interaction, particle beams,
+ * live metrics ribbons, and slide-in markdown documentation drawers.
+ */
+import Layout from '../layouts/Layout.astro';
+import HeroHeader from '../components/HeroHeader.astro';
+import BentoCard from '../components/BentoCard.astro';
+import ASTPFooter from '../components/ASTPFooter.astro';
+import { PROJECTS } from '../data/projects';
+
+// Extract unique categories in desired order
+const categories = Array.from(new Set(PROJECTS.map((p) => p.category)));
+const totalProjects = PROJECTS.length;
+---
+
+<Layout>
+  <!-- Hero Section & Category Segmented Controls -->
+  <HeroHeader categories={categories} totalProjects={totalProjects} />
+
+  <!-- Main Bento Grid Showcase -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    <div
+      id="bento-grid"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+    >
+      {PROJECTS.map((project) => (
+        <BentoCard project={project} />
+      ))}
+    </div>
+  </main>
+
+  <!-- ASTP Global Attribution & Provenance Footer -->
+  <ASTPFooter />
+</Layout>
+
+<script>
+  import { gsap } from 'gsap';
+
+  /**
+   * Orchestrates high-impact staggered entrance animations using GSAP.
+   */
+  function initPageAnimations(): void {
+    // Stagger in the bento project cards
+    gsap.fromTo(
+      '.bento-project-card',
+      {
+        y: 40,
+        opacity: 0,
+        scale: 0.96,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.75,
+        ease: 'power3.out',
+        stagger: 0.08,
+      }
+    );
+  }
+
+  // Trigger once DOM is ready
+  if (document.readyState === 'complete') {
+    initPageAnimations();
+  } else {
+    window.addEventListener('DOMContentLoaded', initPageAnimations);
+  }
+</script>

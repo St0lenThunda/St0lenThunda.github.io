@@ -1,0 +1,84 @@
+---
+/**
+ * @component ASTPFooter
+ * @description Global application footer featuring the mandatory ASTP Provenance Badge,
+ * quick architecture anchors, and copyright credentials.
+ */
+---
+
+<footer class="relative z-10 mt-20 border-t border-white/10 bg-[#060911]/90 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col items-center justify-center space-y-8 text-center">
+    <!-- Mandatory ASTP Signature Pill Badge -->
+    <div
+      id="astp-footer-pill"
+      class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full glass-panel cursor-pointer hover:border-cyan-400/80 transition-all duration-300 hover:scale-105 active:scale-95 group shadow-xl shadow-cyan-950/30"
+      role="button"
+      tabindex="0"
+      title="Verified Stolen Thunda Product — Click for celebration!"
+    >
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-cyan-300 group-hover:text-cyan-100">
+        ⚡ ASTP • Another Stolen Thunda Product
+      </span>
+      <span class="text-xs bg-cyan-900/50 text-cyan-200 px-2.5 py-0.5 rounded-full border border-cyan-700/60 font-mono">
+        Official
+      </span>
+    </div>
+
+    <!-- Quick Navigation Anchors -->
+    <nav class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400 font-medium">
+      <a
+        href="https://github.com/St0lenThunda"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-cyan-400 transition-colors"
+      >
+        GitHub Profile
+      </a>
+      <a
+        href="https://st0lenthunda.github.io/FahCues/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-pink-400 transition-colors"
+      >
+        FahCues Live
+      </a>
+      <a
+        href="https://github.com/St0lenThunda/TableRun"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-cyan-400 transition-colors"
+      >
+        TableRun Repository
+      </a>
+      <a
+        href="https://github.com/St0lenThunda/Knightfall"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-purple-400 transition-colors"
+      >
+        Knightfall Repository
+      </a>
+    </nav>
+
+    <!-- Subtext & Provenance -->
+    <div class="space-y-1 text-xs text-slate-500 font-mono">
+      <p>© 2026 Antonio Moses (Stolen Thunda). All systems engineered with passion, precision, and zero compromises.</p>
+      <p class="text-slate-600">Built with Astro, Tailwind CSS, GSAP, and Canvas Particle Engine.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  const footerPill = document.getElementById('astp-footer-pill');
+  footerPill?.addEventListener('click', () => {
+    confetti({
+      particleCount: 80,
+      spread: 90,
+      origin: { y: 0.9 },
+      colors: ['#06b6d4', '#a855f7', '#ec4899', '#ffffff'],
+    });
+  });
+</script>
