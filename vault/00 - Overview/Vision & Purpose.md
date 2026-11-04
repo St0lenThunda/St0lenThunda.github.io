@@ -12,3 +12,4 @@ Engineers, collaborators, clients, and technical leaders exploring the craftsman
 - **Aesthetic First**: Glassmorphism, radiant gradient borders, rich contrast, and cinematic dark mode.
 - **Deep Content Ingestion**: Real documentation, metrics, architectural diagrams, and feature breakdowns extracted directly from each project.
 - **Tactile Micro-Animations**: 3D gyroscope/cursor tilt, GSAP staggered choreography, particle beam background dynamics, and deep-dive documentation dossier drawers.
+

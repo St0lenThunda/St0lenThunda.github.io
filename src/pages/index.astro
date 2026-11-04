@@ -1,27 +1,67 @@
 ---
 /**
  * @page index.astro
- * @description Main entry page for the Stolen Thunda Bento Studio portfolio.
- * Showcases ingested projects with 3D tilt interaction, particle beams,
- * live metrics ribbons, and slide-in markdown documentation drawers.
+ * @description Main portfolio experience combining the Obsidian.md Force-Directed Graph View
+ * with the 3D Tilt Bento Studio Grid and live markdown documentation dossiers.
  */
 import Layout from '../layouts/Layout.astro';
 import HeroHeader from '../components/HeroHeader.astro';
 import BentoCard from '../components/BentoCard.astro';
+import ObsidianGraphView from '../components/ObsidianGraphView.astro';
 import ASTPFooter from '../components/ASTPFooter.astro';
 import { PROJECTS } from '../data/projects';
 
-// Extract unique categories in desired order
+// Extract unique categories
 const categories = Array.from(new Set(PROJECTS.map((p) => p.category)));
 const totalProjects = PROJECTS.length;
 ---
 
 <Layout>
-  <!-- Hero Section & Category Segmented Controls -->
+  <!-- Hero Section & Global ASTP Provenance -->
   <HeroHeader categories={categories} totalProjects={totalProjects} />
 
-  <!-- Main Bento Grid Showcase -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+  <!-- Obsidian View Mode Switcher -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 p-2 glass-panel rounded-2xl border border-white/10">
+      <div class="flex items-center gap-1.5">
+        <button
+          id="btn-view-graph"
+          type="button"
+          class="view-toggle-btn active min-h-[44px] px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Obsidian Graph View</span>
+        </button>
+
+        <button
+          id="btn-view-bento"
+          type="button"
+          class="view-toggle-btn min-h-[44px] px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-all duration-200 text-slate-300 hover:text-white hover:bg-white/5 active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>Bento Studio Grid</span>
+        </button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3 text-xs font-mono text-slate-400 pr-2">
+        <span>💡 Click any node to open its full documentation</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span class="text-cyan-300 font-bold">Inspired by Obsidian.md</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section A: Obsidian Force-Directed Graph View (Active By Default) -->
+  <main id="section-graph-view" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
+    <ObsidianGraphView />
+  </main>
+
+  <!-- Section B: Bento Studio Grid View (Toggleable) -->
+  <section id="section-bento-view" class="hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
     <div
       id="bento-grid"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
@@ -30,7 +70,7 @@ const totalProjects = PROJECTS.length;
         <BentoCard project={project} />
       ))}
     </div>
-  </main>
+  </section>
 
   <!-- ASTP Global Attribution & Provenance Footer -->
   <ASTPFooter />
@@ -39,33 +79,40 @@ const totalProjects = PROJECTS.length;
 <script>
   import { gsap } from 'gsap';
 
+  const btnGraph = document.getElementById('btn-view-graph');
+  const btnBento = document.getElementById('btn-view-bento');
+  const sectionGraph = document.getElementById('section-graph-view');
+  const sectionBento = document.getElementById('section-bento-view');
+
   /**
-   * Orchestrates high-impact staggered entrance animations using GSAP.
+   * Switches views between Obsidian Graph View and Bento Studio Grid.
    */
-  function initPageAnimations(): void {
-    // Stagger in the bento project cards
+  btnGraph?.addEventListener('click', () => {
+    btnGraph.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
+    btnGraph.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+
+    btnBento?.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
+    btnBento?.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+
+    sectionGraph?.classList.remove('hidden');
+    sectionBento?.classList.add('hidden');
+  });
+
+  btnBento?.addEventListener('click', () => {
+    btnBento.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
+    btnBento.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+
+    btnGraph?.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
+    btnGraph?.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+
+    sectionBento?.classList.remove('hidden');
+    sectionGraph?.classList.add('hidden');
+
+    // Stagger animation for bento cards when revealed
     gsap.fromTo(
       '.bento-project-card',
-      {
-        y: 40,
-        opacity: 0,
-        scale: 0.96,
-      },
-      {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.75,
-        ease: 'power3.out',
-        stagger: 0.08,
-      }
+      { y: 30, opacity: 0, scale: 0.97 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', stagger: 0.07 }
     );
-  }
-
-  // Trigger once DOM is ready
-  if (document.readyState === 'complete') {
-    initPageAnimations();
-  } else {
-    window.addEventListener('DOMContentLoaded', initPageAnimations);
-  }
+  });
 </script>

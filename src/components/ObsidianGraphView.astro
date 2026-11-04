@@ -1,0 +1,933 @@
+---
+/**
+ * @component ObsidianGraphView
+ * @description Authentic Obsidian.md interactive force-directed graph view.
+ * Features customizable physical forces, interactive zoom & pan, node dragging,
+ * neighbor highlighting, and the iconic Obsidian floating control panel.
+ */
+import { GRAPH_DATA } from '../data/graphData';
+---
+
+<div class="relative w-full h-[85vh] min-h-[640px] max-h-[1080px] rounded-3xl overflow-hidden glass-panel border border-white/10 shadow-2xl flex flex-col bg-[#12141f]">
+  <!-- Obsidian Window Title Bar & Tabs -->
+  <div class="h-12 bg-[#0d0f18] border-b border-white/10 px-4 flex items-center justify-between select-none z-20">
+    <div class="flex items-center gap-3">
+      <!-- Window Control Dots -->
+      <div class="flex items-center gap-1.5 pr-2 border-r border-white/10">
+        <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+      </div>
+
+      <!-- Active Obsidian Tab -->
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#181a27] border border-white/10 text-xs font-medium text-slate-200">
+        <svg class="w-3.5 h-3.5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>Graph view</span>
+        <span class="text-[10px] text-slate-500 ml-1 font-mono">Development</span>
+      </div>
+    </div>
+
+    <!-- Center Document Title -->
+    <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-400">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span>Force-Directed Knowledge Graph</span>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex items-center gap-2">
+      <button
+        id="obsidian-reset-zoom-btn"
+        type="button"
+        class="min-h-[44px] px-3 py-1 text-xs font-mono text-slate-400 hover:text-white rounded-lg glass-panel transition-all active:scale-95 flex items-center gap-1 cursor-pointer"
+        title="Reset Zoom & Pan"
+      >
+        <span class="text-sm">⟲</span>
+        <span class="hidden md:inline">Reset View</span>
+      </button>
+
+      <button
+        id="toggle-controls-btn"
+        type="button"
+        class="min-h-[44px] min-w-[44px] rounded-lg glass-panel text-slate-400 hover:text-white flex items-center justify-center transition-all cursor-pointer active:scale-95"
+        title="Toggle Obsidian Control Panel"
+      >
+        <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Canvas Workspace -->
+  <div class="relative flex-1 w-full h-full overflow-hidden cursor-grab active:cursor-grabbing bg-[#10121d]">
+    <!-- The Interactive Canvas -->
+    <canvas id="obsidian-graph-canvas" class="w-full h-full block"></canvas>
+
+    <!-- Node Hover Tooltip -->
+    <div
+      id="graph-tooltip"
+      class="absolute pointer-events-none opacity-0 transition-opacity duration-150 z-30 px-3.5 py-2 rounded-xl glass-panel border border-cyan-400/40 shadow-xl max-w-xs"
+    >
+      <div id="tooltip-title" class="text-xs font-bold text-white flex items-center gap-1.5"></div>
+      <div id="tooltip-desc" class="text-[11px] text-slate-300 mt-0.5 leading-tight"></div>
+      <div id="tooltip-sub" class="text-[10px] text-cyan-400 font-mono mt-1">Click to open documentation ↗</div>
+    </div>
+
+    <!-- Floating Obsidian Controls Sidebar (Styled identically to the screenshot) -->
+    <aside
+      id="obsidian-controls-panel"
+      class="absolute top-4 right-4 z-20 w-80 max-h-[calc(100%-2rem)] overflow-y-auto bg-[#181a27]/95 border border-white/10 rounded-2xl shadow-2xl p-4 text-slate-300 space-y-4 backdrop-blur-xl transition-all duration-300"
+    >
+      <!-- Controls Header -->
+      <div class="flex items-center justify-between pb-2 border-b border-white/10">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Graph Settings</span>
+        <button
+          id="close-controls-sub-btn"
+          type="button"
+          class="text-slate-400 hover:text-white p-1 text-base leading-none cursor-pointer"
+          title="Minimize Settings"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- 1. Filters Accordion -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-200">
+          <span class="flex items-center gap-1.5">
+            <span class="text-cyan-400 text-xs">▾</span> Filters
+          </span>
+          <span class="text-[10px] text-slate-500 font-mono">Search files</span>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <input
+            id="graph-search-input"
+            type="text"
+            placeholder="Search nodes or tags..."
+            class="w-full bg-[#0d0f18] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+          />
+          <span class="absolute right-2.5 top-2.5 text-xs text-slate-500">🔍</span>
+        </div>
+
+        <!-- Toggles (44px min touch target compliant) -->
+        <div class="space-y-1 pt-1 text-xs">
+          <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 cursor-pointer min-h-[44px]">
+            <span>Tags (#tag)</span>
+            <input type="checkbox" id="toggle-tags" checked class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 cursor-pointer min-h-[44px]">
+            <span>Sub-Modules & Docs</span>
+            <input type="checkbox" id="toggle-modules" checked class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between p-1.5 rounded-lg hover:bg-white/5 cursor-pointer min-h-[44px]">
+            <span>Outer Orbit Satellites</span>
+            <input type="checkbox" id="toggle-satellites" checked class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Groups Section (Like Byzantine & Coins in screenshot) -->
+      <div class="space-y-2 pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-200">
+          <span class="flex items-center gap-1.5">
+            <span class="text-cyan-400 text-xs">▾</span> Groups
+          </span>
+          <span class="text-[10px] text-slate-500 font-mono">Color Nodes</span>
+        </div>
+
+        <div class="space-y-1.5 text-xs font-mono">
+          <div class="flex items-center justify-between p-2 rounded-xl bg-black/30 border border-white/5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#f43f5e] inline-block shadow-sm shadow-[#f43f5e]"></span>
+              <span class="text-slate-200">Byzantine (FahCues)</span>
+            </div>
+            <span class="text-[10px] text-slate-400">#f43f5e</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2 rounded-xl bg-black/30 border border-white/5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#06b6d4] inline-block shadow-sm shadow-[#06b6d4]"></span>
+              <span class="text-slate-200">TableRun & Tools</span>
+            </div>
+            <span class="text-[10px] text-slate-400">#06b6d4</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2 rounded-xl bg-black/30 border border-white/5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#f59e0b] inline-block shadow-sm shadow-[#f59e0b]"></span>
+              <span class="text-slate-200">Coins (Rocksmith)</span>
+            </div>
+            <span class="text-[10px] text-slate-400">#f59e0b</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2 rounded-xl bg-black/30 border border-white/5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#a855f7] inline-block shadow-sm shadow-[#a855f7]"></span>
+              <span class="text-slate-200">Knightfall & AI</span>
+            </div>
+            <span class="text-[10px] text-slate-400">#a855f7</span>
+          </div>
+        </div>
+
+        <button
+          id="new-group-btn"
+          type="button"
+          class="w-full min-h-[44px] py-2 px-3 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 font-semibold text-xs transition-all hover:bg-cyan-400 hover:text-slate-950 active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          <span>+ New group</span>
+        </button>
+      </div>
+
+      <!-- 3. Display Sliders -->
+      <div class="space-y-3 pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-200">
+          <span class="flex items-center gap-1.5">
+            <span class="text-cyan-400 text-xs">▾</span> Display
+          </span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Node size</span>
+              <span id="node-size-val" class="font-mono">1.0x</span>
+            </div>
+            <input
+              id="slider-node-size"
+              type="range"
+              min="0.5"
+              max="2.2"
+              step="0.1"
+              value="1.0"
+              class="w-full accent-cyan-400 cursor-pointer min-h-[44px]"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Link thickness</span>
+              <span id="link-thick-val" class="font-mono">1.0px</span>
+            </div>
+            <input
+              id="slider-link-thick"
+              type="range"
+              min="0.5"
+              max="3"
+              step="0.2"
+              value="1.0"
+              class="w-full accent-cyan-400 cursor-pointer min-h-[44px]"
+            />
+          </div>
+        </div>
+
+        <!-- The Iconic "Animate" Button from the screenshot -->
+        <button
+          id="obsidian-animate-btn"
+          type="button"
+          class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#67e8f9] text-[#090d16] font-bold text-xs uppercase tracking-wider transition-all hover:bg-[#22d3ee] hover:shadow-lg hover:shadow-cyan-400/30 active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>⚡ Animate</span>
+        </button>
+      </div>
+
+      <!-- 4. Forces Sliders (Real-time physics engine tuning) -->
+      <div class="space-y-3 pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-200">
+          <span class="flex items-center gap-1.5">
+            <span class="text-cyan-400 text-xs">▾</span> Forces
+          </span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Center force</span>
+              <span id="center-force-val" class="font-mono">0.03</span>
+            </div>
+            <input
+              id="slider-center-force"
+              type="range"
+              min="0.01"
+              max="0.15"
+              step="0.01"
+              value="0.03"
+              class="w-full accent-cyan-400 cursor-pointer min-h-[44px]"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Repel force</span>
+              <span id="repel-force-val" class="font-mono">480</span>
+            </div>
+            <input
+              id="slider-repel-force"
+              type="range"
+              min="100"
+              max="900"
+              step="20"
+              value="480"
+              class="w-full accent-cyan-400 cursor-pointer min-h-[44px]"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-slate-400 mb-1">
+              <span>Link distance</span>
+              <span id="link-dist-val" class="font-mono">110px</span>
+            </div>
+            <input
+              id="slider-link-dist"
+              type="range"
+              min="40"
+              max="240"
+              step="5"
+              value="110"
+              class="w-full accent-cyan-400 cursor-pointer min-h-[44px]"
+            />
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Obsidian Bottom Status Bar -->
+  <div class="h-8 bg-[#0a0c14] border-t border-white/10 px-4 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none z-20">
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span class="text-slate-300">Vault: Development</span>
+      </span>
+      <span id="graph-node-count">45 nodes</span>
+      <span id="graph-link-count">52 links</span>
+    </div>
+
+    <!-- Mandatory ASTP Attribution in Obsidian Status Bar Style -->
+    <div
+      id="astp-obsidian-badge"
+      class="inline-flex items-center gap-1.5 text-cyan-300 hover:text-cyan-100 cursor-pointer transition-colors"
+      title="Click for celebratory fireworks!"
+    >
+      <span>⚡ ASTP</span>
+      <span class="hidden sm:inline">• Another Stolen Thunda Product</span>
+    </div>
+  </div>
+</div>
+
+<!-- Embedded Graph Data for Browser Script -->
+<script define:vars={{ graphData: GRAPH_DATA }}>
+  window.__OBSIDIAN_GRAPH_DATA__ = graphData;
+</script>
+
+<script>
+  import confetti from 'canvas-confetti';
+
+  interface SimNode {
+    id: string;
+    label: string;
+    group: string;
+    color: string;
+    baseSize: number;
+    currentSize: number;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    fx: number | null;
+    fy: number | null;
+    projectId?: string;
+    category?: string;
+    description: string;
+    type: string;
+    isFlagship?: boolean;
+    visible: boolean;
+  }
+
+  interface SimLink {
+    source: SimNode;
+    target: SimNode;
+    strength: number;
+  }
+
+  function initObsidianGraph(): void {
+    const canvas = document.getElementById('obsidian-graph-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const rawData = (window as any).__OBSIDIAN_GRAPH_DATA__;
+    if (!rawData) return;
+
+    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
+    let height = (canvas.height = canvas.parentElement?.clientHeight || 600);
+
+    // Camera Transform (Pan & Zoom)
+    const transform = {
+      x: width / 2,
+      y: height / 2,
+      scale: 0.9,
+    };
+
+    // Physics Simulation Configuration
+    const forces = {
+      center: 0.03,
+      repel: 480,
+      linkDist: 110,
+      nodeSizeMult: 1.0,
+      linkThickness: 1.0,
+      filterQuery: '',
+      showTags: true,
+      showModules: true,
+      showSatellites: true,
+    };
+
+    // Prepare Sim Nodes with circular orbit initial positions matching Obsidian's majestic graph
+    const nodeMap = new Map<string, SimNode>();
+    const nodes: SimNode[] = rawData.nodes.map((n: any, idx: number) => {
+      let radius = 180;
+      let angle = (idx / rawData.nodes.length) * Math.PI * 2;
+
+      if (n.type === 'satellite') {
+        // Outer celestial ring like the Obsidian reference image
+        radius = 420 + (idx % 5) * 35;
+        angle = (idx / 10) * Math.PI * 2 + 0.3;
+      } else if (n.type === 'project') {
+        radius = 160 + (idx % 3) * 60;
+      } else if (n.type === 'tag') {
+        radius = 90 + Math.random() * 50;
+      } else {
+        radius = 220 + Math.random() * 80;
+      }
+
+      const simNode: SimNode = {
+        id: n.id,
+        label: n.label,
+        group: n.group,
+        color: n.color,
+        baseSize: n.size,
+        currentSize: n.size,
+        x: Math.cos(angle) * radius,
+        y: Math.sin(angle) * radius,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: (Math.random() - 0.5) * 1.5,
+        fx: null,
+        fy: null,
+        projectId: n.projectId,
+        category: n.category,
+        description: n.description,
+        type: n.type,
+        isFlagship: n.isFlagship,
+        visible: true,
+      };
+      nodeMap.set(n.id, simNode);
+      return simNode;
+    });
+
+    // Prepare Sim Links
+    const links: SimLink[] = [];
+    rawData.links.forEach((l: any) => {
+      const sourceNode = nodeMap.get(l.source);
+      const targetNode = nodeMap.get(l.target);
+      if (sourceNode && targetNode) {
+        links.push({
+          source: sourceNode,
+          target: targetNode,
+          strength: l.strength || 1,
+        });
+      }
+    });
+
+    // Interaction State
+    let hoveredNode: SimNode | null = null;
+    let draggedNode: SimNode | null = null;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+
+    const tooltip = document.getElementById('graph-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipDesc = document.getElementById('tooltip-desc');
+
+    /**
+     * Converts screen coordinates to world canvas coordinates.
+     */
+    function screenToWorld(sx: number, sy: number) {
+      const rect = canvas?.getBoundingClientRect();
+      const clientX = sx - (rect?.left || 0);
+      const clientY = sy - (rect?.top || 0);
+      return {
+        x: (clientX - transform.x) / transform.scale,
+        y: (clientY - transform.y) / transform.scale,
+      };
+    }
+
+    /**
+     * Converts world canvas coordinates to screen coordinates.
+     */
+    function worldToScreen(wx: number, wy: number) {
+      return {
+        x: wx * transform.scale + transform.x,
+        y: wy * transform.scale + transform.y,
+      };
+    }
+
+    /**
+     * Updates visibility states based on filter search and toggles.
+     */
+    function applyFilters(): void {
+      const query = forces.filterQuery.toLowerCase().trim();
+      let visibleCount = 0;
+
+      nodes.forEach((n) => {
+        let isTypeVisible = true;
+        if (n.type === 'tag' && !forces.showTags) isTypeVisible = false;
+        if (n.type === 'doc' && !forces.showModules) isTypeVisible = false;
+        if (n.type === 'satellite' && !forces.showSatellites) isTypeVisible = false;
+
+        const matchesQuery = Boolean(!query || n.label.toLowerCase().includes(query) || (n.description && n.description.toLowerCase().includes(query)));
+        n.visible = Boolean(isTypeVisible && matchesQuery);
+        if (n.visible) visibleCount++;
+      });
+
+      const countEl = document.getElementById('graph-node-count');
+      if (countEl) countEl.textContent = `${visibleCount} nodes`;
+    }
+
+    /**
+     * Physics Force-Directed Step Calculation.
+     */
+    function stepSimulation(): void {
+      const activeNodes = nodes.filter((n) => n.visible);
+
+      // 1. Center Attracting Force
+      for (let i = 0; i < activeNodes.length; i++) {
+        const n = activeNodes[i];
+        if (n.fx !== null) continue;
+        n.vx -= n.x * forces.center * 0.02;
+        n.vy -= n.y * forces.center * 0.02;
+      }
+
+      // 2. Many-Body Coulomb Repulsion Force
+      for (let i = 0; i < activeNodes.length; i++) {
+        const n1 = activeNodes[i];
+        for (let j = i + 1; j < activeNodes.length; j++) {
+          const n2 = activeNodes[j];
+          const dx = n2.x - n1.x;
+          const dy = n2.y - n1.y;
+          const distSq = dx * dx + dy * dy + 1;
+          const dist = Math.sqrt(distSq);
+
+          if (dist < 400) {
+            const force = (forces.repel * 8) / distSq;
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
+
+            if (n1.fx === null) {
+              n1.vx -= fx;
+              n1.vy -= fy;
+            }
+            if (n2.fx === null) {
+              n2.vx += fx;
+              n2.vy += fy;
+            }
+          }
+        }
+      }
+
+      // 3. Link Spring Attraction Force (Hooke's Law)
+      for (let i = 0; i < links.length; i++) {
+        const link = links[i];
+        if (!link.source.visible || !link.target.visible) continue;
+
+        const dx = link.target.x - link.source.x;
+        const dy = link.target.y - link.source.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const delta = dist - forces.linkDist;
+        const force = delta * 0.03 * link.strength;
+
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+
+        if (link.source.fx === null) {
+          link.source.vx += fx;
+          link.source.vy += fy;
+        }
+        if (link.target.fx === null) {
+          link.target.vx -= fx;
+          link.target.vy -= fy;
+        }
+      }
+
+      // 4. Update Node Positions with velocity damping (friction)
+      const friction = 0.88;
+      for (let i = 0; i < activeNodes.length; i++) {
+        const n = activeNodes[i];
+        if (n.fx !== null && n.fy !== null) {
+          n.x = n.fx;
+          n.y = n.fy;
+          n.vx = 0;
+          n.vy = 0;
+        } else {
+          n.vx *= friction;
+          n.vy *= friction;
+          n.x += n.vx;
+          n.y += n.vy;
+        }
+      }
+    }
+
+    /**
+     * Main 60fps Canvas Render Loop.
+     */
+    function render(): void {
+      if (!ctx || !canvas) return;
+
+      stepSimulation();
+
+      // Clear Canvas with subtle dark vignette
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.save();
+      ctx.translate(transform.x, transform.y);
+      ctx.scale(transform.scale, transform.scale);
+
+      // Determine connected neighbors of hovered node
+      const neighborIds = new Set<string>();
+      if (hoveredNode) {
+        neighborIds.add(hoveredNode.id);
+        links.forEach((l) => {
+          if (l.source.id === hoveredNode?.id) neighborIds.add(l.target.id);
+          if (l.target.id === hoveredNode?.id) neighborIds.add(l.source.id);
+        });
+      }
+
+      // 1. Draw Links
+      for (let i = 0; i < links.length; i++) {
+        const link = links[i];
+        if (!link.source.visible || !link.target.visible) continue;
+
+        const isHighlighted = hoveredNode && (neighborIds.has(link.source.id) && neighborIds.has(link.target.id));
+        const isDimmed = hoveredNode && !isHighlighted;
+
+        ctx.beginPath();
+        ctx.moveTo(link.source.x, link.source.y);
+        ctx.lineTo(link.target.x, link.target.y);
+
+        if (isHighlighted) {
+          ctx.strokeStyle = '#06b6d4';
+          ctx.lineWidth = 2 * forces.linkThickness;
+          ctx.globalAlpha = 0.85;
+        } else if (isDimmed) {
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 0.5 * forces.linkThickness;
+          ctx.globalAlpha = 0.08;
+        } else {
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1 * forces.linkThickness;
+          ctx.globalAlpha = 0.28;
+        }
+
+        ctx.stroke();
+      }
+
+      // 2. Draw Nodes
+      const activeNodes = nodes.filter((n) => n.visible);
+      for (let i = 0; i < activeNodes.length; i++) {
+        const n = activeNodes[i];
+        const isHovered = hoveredNode === n;
+        const isNeighbor = neighborIds.has(n.id);
+        const isDimmed = hoveredNode && !isNeighbor;
+
+        const radius = n.baseSize * forces.nodeSizeMult;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, isHovered ? radius * 1.3 : radius, 0, Math.PI * 2);
+
+        if (isDimmed) {
+          ctx.fillStyle = '#1e293b';
+          ctx.globalAlpha = 0.2;
+        } else {
+          ctx.fillStyle = n.color;
+          ctx.globalAlpha = isHovered ? 1.0 : 0.85;
+          ctx.shadowBlur = isHovered ? 18 : 6;
+          ctx.shadowColor = n.color;
+        }
+
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Subtle outer border ring for flagship items
+        if (n.isFlagship && !isDimmed) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius + 3, 0, Math.PI * 2);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.2;
+          ctx.globalAlpha = 0.6;
+          ctx.stroke();
+        }
+
+        // Draw Labels
+        if (!isDimmed && (transform.scale > 0.65 || n.isFlagship || isHovered || isNeighbor)) {
+          ctx.font = `${isHovered ? 'bold 11px' : '10px'} system-ui, -apple-system, sans-serif`;
+          ctx.fillStyle = isHovered ? '#ffffff' : '#cbd5e1';
+          ctx.globalAlpha = isHovered ? 1.0 : 0.8;
+          ctx.textAlign = 'center';
+          ctx.fillText(n.label, n.x, n.y + radius + 11);
+        }
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    // --- Interaction Event Handlers ---
+    function findNodeAt(worldX: number, worldY: number): SimNode | null {
+      const activeNodes = nodes.filter((n) => n.visible);
+      for (let i = activeNodes.length - 1; i >= 0; i--) {
+        const n = activeNodes[i];
+        const radius = n.baseSize * forces.nodeSizeMult + 4;
+        const dist = Math.hypot(n.x - worldX, n.y - worldY);
+        if (dist <= radius) return n;
+      }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown', (e: MouseEvent) => {
+      const world = screenToWorld(e.clientX, e.clientY);
+      const hitNode = findNodeAt(world.x, world.y);
+
+      if (hitNode) {
+        draggedNode = hitNode;
+        hitNode.fx = hitNode.x;
+        hitNode.fy = hitNode.y;
+      } else {
+        isPanning = true;
+        panStartX = e.clientX - transform.x;
+        panStartY = e.clientY - transform.y;
+      }
+    });
+
+    window.addEventListener('mousemove', (e: MouseEvent) => {
+      const world = screenToWorld(e.clientX, e.clientY);
+
+      if (draggedNode) {
+        draggedNode.fx = world.x;
+        draggedNode.fy = world.y;
+      } else if (isPanning) {
+        transform.x = e.clientX - panStartX;
+        transform.y = e.clientY - panStartY;
+      } else {
+        const hitNode = findNodeAt(world.x, world.y);
+        if (hitNode !== hoveredNode) {
+          hoveredNode = hitNode;
+
+          if (hoveredNode && tooltip && tooltipTitle && tooltipDesc) {
+            tooltipTitle.innerHTML = `<span class="w-2 h-2 rounded-full inline-block" style="background:${hoveredNode.color}"></span> ${hoveredNode.label}`;
+            tooltipDesc.textContent = hoveredNode.description;
+            tooltip.classList.remove('opacity-0');
+
+            const screen = worldToScreen(hoveredNode.x, hoveredNode.y);
+            tooltip.style.left = `${screen.x}px`;
+            tooltip.style.top = `${screen.y - 45}px`;
+          } else if (tooltip) {
+            tooltip.classList.add('opacity-0');
+          }
+        }
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (draggedNode) {
+        draggedNode.fx = null;
+        draggedNode.fy = null;
+        draggedNode = null;
+      }
+      isPanning = false;
+    });
+
+    // Zoom on wheel towards cursor
+    canvas.addEventListener('wheel', (e: WheelEvent) => {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 1.1 : 0.9;
+      const newScale = Math.min(Math.max(transform.scale * zoomFactor, 0.3), 3.0);
+
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      transform.x = mouseX - (mouseX - transform.x) * (newScale / transform.scale);
+      transform.y = mouseY - (mouseY - transform.y) * (newScale / transform.scale);
+      transform.scale = newScale;
+    });
+
+    // Node click -> Open Dossier Drawer Modal!
+    canvas.addEventListener('click', (e: MouseEvent) => {
+      const world = screenToWorld(e.clientX, e.clientY);
+      const hitNode = findNodeAt(world.x, world.y);
+
+      if (hitNode) {
+        // If it belongs to a project, open the project dossier
+        const targetProjectId = hitNode.projectId || (hitNode.type === 'project' ? hitNode.id : 'fahcues');
+
+        // Confetti celebration
+        confetti({
+          particleCount: 50,
+          spread: 70,
+          origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight },
+          colors: [hitNode.color, '#06b6d4', '#ffffff'],
+        });
+
+        // Trigger existing dossier modal inspection
+        const dummyBtn = document.createElement('div');
+        dummyBtn.className = 'open-dossier-btn';
+        dummyBtn.setAttribute('data-project-id', targetProjectId);
+        document.body.appendChild(dummyBtn);
+        dummyBtn.click();
+        dummyBtn.remove();
+      }
+    });
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
+      height = canvas.height = canvas.parentElement?.clientHeight || 600;
+      transform.x = width / 2;
+      transform.y = height / 2;
+    });
+
+    // Controls Panel Bindings
+    const searchInput = document.getElementById('graph-search-input') as HTMLInputElement | null;
+    searchInput?.addEventListener('input', (e) => {
+      forces.filterQuery = (e.target as HTMLInputElement).value;
+      applyFilters();
+    });
+
+    const toggleTags = document.getElementById('toggle-tags') as HTMLInputElement | null;
+    toggleTags?.addEventListener('change', (e) => {
+      forces.showTags = (e.target as HTMLInputElement).checked;
+      applyFilters();
+    });
+
+    const toggleModules = document.getElementById('toggle-modules') as HTMLInputElement | null;
+    toggleModules?.addEventListener('change', (e) => {
+      forces.showModules = (e.target as HTMLInputElement).checked;
+      applyFilters();
+    });
+
+    const toggleSatellites = document.getElementById('toggle-satellites') as HTMLInputElement | null;
+    toggleSatellites?.addEventListener('change', (e) => {
+      forces.showSatellites = (e.target as HTMLInputElement).checked;
+      applyFilters();
+    });
+
+    // Sliders
+    const nodeSizeSlider = document.getElementById('slider-node-size') as HTMLInputElement | null;
+    nodeSizeSlider?.addEventListener('input', (e) => {
+      forces.nodeSizeMult = parseFloat((e.target as HTMLInputElement).value);
+      const valEl = document.getElementById('node-size-val');
+      if (valEl) valEl.textContent = `${forces.nodeSizeMult.toFixed(1)}x`;
+    });
+
+    const linkThickSlider = document.getElementById('slider-link-thick') as HTMLInputElement | null;
+    linkThickSlider?.addEventListener('input', (e) => {
+      forces.linkThickness = parseFloat((e.target as HTMLInputElement).value);
+      const valEl = document.getElementById('link-thick-val');
+      if (valEl) valEl.textContent = `${forces.linkThickness.toFixed(1)}px`;
+    });
+
+    const centerForceSlider = document.getElementById('slider-center-force') as HTMLInputElement | null;
+    centerForceSlider?.addEventListener('input', (e) => {
+      forces.center = parseFloat((e.target as HTMLInputElement).value);
+      const valEl = document.getElementById('center-force-val');
+      if (valEl) valEl.textContent = `${forces.center.toFixed(2)}`;
+    });
+
+    const repelForceSlider = document.getElementById('slider-repel-force') as HTMLInputElement | null;
+    repelForceSlider?.addEventListener('input', (e) => {
+      forces.repel = parseFloat((e.target as HTMLInputElement).value);
+      const valEl = document.getElementById('repel-force-val');
+      if (valEl) valEl.textContent = `${forces.repel}`;
+    });
+
+    const linkDistSlider = document.getElementById('slider-link-dist') as HTMLInputElement | null;
+    linkDistSlider?.addEventListener('input', (e) => {
+      forces.linkDist = parseFloat((e.target as HTMLInputElement).value);
+      const valEl = document.getElementById('link-dist-val');
+      if (valEl) valEl.textContent = `${forces.linkDist}px`;
+    });
+
+    // Animate Button (Physics Impulse)
+    const animateBtn = document.getElementById('obsidian-animate-btn');
+    animateBtn?.addEventListener('click', () => {
+      nodes.forEach((n) => {
+        n.vx += (Math.random() - 0.5) * 14;
+        n.vy += (Math.random() - 0.5) * 14;
+      });
+      confetti({
+        particleCount: 40,
+        spread: 60,
+        origin: { x: 0.85, y: 0.6 },
+        colors: ['#67e8f9', '#f43f5e', '#a855f7'],
+      });
+    });
+
+    // Reset View Button
+    const resetZoomBtn = document.getElementById('obsidian-reset-zoom-btn');
+    resetZoomBtn?.addEventListener('click', () => {
+      transform.x = width / 2;
+      transform.y = height / 2;
+      transform.scale = 0.9;
+    });
+
+    // Toggle Controls Panel
+    const controlsPanel = document.getElementById('obsidian-controls-panel');
+    const toggleControlsBtn = document.getElementById('toggle-controls-btn');
+    const closeControlsSubBtn = document.getElementById('close-controls-sub-btn');
+
+    toggleControlsBtn?.addEventListener('click', () => {
+      controlsPanel?.classList.toggle('hidden');
+    });
+
+    closeControlsSubBtn?.addEventListener('click', () => {
+      controlsPanel?.classList.add('hidden');
+    });
+
+    // New Group Button
+    const newGroupBtn = document.getElementById('new-group-btn');
+    newGroupBtn?.addEventListener('click', () => {
+      const colors = ['#f43f5e', '#06b6d4', '#f59e0b', '#a855f7', '#10b981', '#ec4899'];
+      const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+      nodes.forEach((n) => {
+        if (Math.random() > 0.6) n.color = chosenColor;
+      });
+      confetti({ particleCount: 25, spread: 45, origin: { x: 0.85, y: 0.45 }, colors: [chosenColor] });
+    });
+
+    // ASTP Status Bar Click
+    const astpStatusBadge = document.getElementById('astp-obsidian-badge');
+    astpStatusBadge?.addEventListener('click', () => {
+      confetti({
+        particleCount: 50,
+        spread: 75,
+        origin: { y: 0.95 },
+        colors: ['#06b6d4', '#f43f5e', '#ffffff'],
+      });
+    });
+
+    // Initial Filter Apply & Start Render
+    applyFilters();
+    render();
+  }
+
+  // Initialize
+  if (document.readyState === 'complete') {
+    initObsidianGraph();
+  } else {
+    window.addEventListener('DOMContentLoaded', initObsidianGraph);
+  }
+</script>
