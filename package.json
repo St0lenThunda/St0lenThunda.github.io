@@ -6,6 +6,9 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "ingest": "node scripts/ingest.ts",
+    "predev": "node scripts/ingest.ts",
+    "prebuild": "node scripts/ingest.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

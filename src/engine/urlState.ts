@@ -43,3 +43,4 @@ export function buildSearch(state: PortfolioState): string {
   if (state.project) params.set('project', state.project);
   return params.toString();
 }
+

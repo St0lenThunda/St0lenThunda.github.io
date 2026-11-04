@@ -128,3 +128,4 @@ describe('urlState', () => {
     expect(parseUrlState('?category=Nope&project=zzz&view=x', valid)).toEqual({ view: 'graph', category: 'All', project: null });
   });
 });
+

@@ -78,3 +78,4 @@ export function parseStoredGroups(raw: string | null): NodeGroup[] {
     return DEFAULT_GROUPS.map((g) => ({ ...g }));
   }
 }
+

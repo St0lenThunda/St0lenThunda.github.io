@@ -80,3 +80,4 @@ export function renderMarkdown(source: string): string {
   closeList();
   return html.join('\n');
 }
+

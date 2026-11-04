@@ -1,0 +1,923 @@
+{
+  "generatedAt": "2026-11-04T03:52:42.559Z",
+  "projects": [
+    {
+      "id": "fahcues",
+      "title": "FahCues",
+      "tagline": "\"Handcrafted Weapons of Precision with Comic Book Attitude.\"",
+      "category": "Web Applications",
+      "badge": "Vite · TypeScript",
+      "featured": true,
+      "status": "Production Release v0.3.0 (3-Tier Operating Engine & Live GitHub Pages)",
+      "version": "v0.3.1",
+      "accentColor": "#ff0055",
+      "glowColor": "rgba(255, 0, 85, 0.35)",
+      "techStack": [
+        "Vite",
+        "TypeScript"
+      ],
+      "tags": [
+        "vite",
+        "typescript",
+        "astp-provenance"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v0.3.1"
+        },
+        {
+          "label": "Last commit",
+          "value": "2026-10-30"
+        },
+        {
+          "label": "Commits",
+          "value": "22"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "3-Tier Operational Demo Engine",
+          "description": "Live operational toggle in the header and sticky HUD:"
+        },
+        {
+          "title": "Street Wraps ($120–$150)",
+          "description": "Hand-cut strips of real vintage comic books adhered directly to solid donor cues and sealed under a protective resin…"
+        },
+        {
+          "title": "Restomod Studio ($395–$525)",
+          "description": "Send-in re-skinning service for a player's trusted cue."
+        }
+      ],
+      "links": {
+        "github": "https://github.com/St0lenThunda/FahCues",
+        "live": "https://st0lenthunda.github.io/FahCues/"
+      },
+      "readmeMarkdown": "# FahCues — Custom Billiard Cues by Travis Kloss 🎱⚡\n\n> **\"Handcrafted Weapons of Precision with Comic Book Attitude.\"**\n\n---\n\n## 🌐 Live Website & Links\n\n- 🎱 **Official Live Website**: **[https://st0lenthunda.github.io/FahCues/](https://st0lenthunda.github.io/FahCues/)**\n- 📦 **GitHub Source Code**: **[https://github.com/St0lenThunda/FahCues](https://github.com/St0lenThunda/FahCues)**\n\n---\n\nA dynamic, high-voltage comic-book styled web showcase and interactive cue customizer for master cue craftsman **Travis Kloss**.\n\n---\n\n## ⚡ Core Features\n\n- **3-Tier Operational Demo Engine**: Live operational toggle in the header and sticky HUD:\n  - **🔥 Street Wraps ($120–$150)**: Hand-cut strips of real vintage comic books adhered directly to solid donor cues and sealed under a protective resin coat that cures glass-smooth. Turnkey in-stock batch drops for pool sharks with zero waiting time.\n  - **🔧 Restomod Studio ($395–$525)**: Send-in re-skinning service for a player's trusted cue. 360° vintage comic decoupage and 12-coat UV clear finish in 10–14 days.\n  - **⚡ Boutique Forge ($1,250–$2,200+)**: 1-of-1 bespoke master builds turned from exotic tonewoods, radial brass joints, and permanent serial registry.\n- **Comic Book Pop-Art Aesthetic**: Halftone Ben-Day dot textures, action sound bursts (POW! CRACK!), angled comic panels, bold ink drop shadows, and vivid neon-pop palettes.\n- **The Cue Arsenal (Interactive Gallery)**: Filterable showcase highlighting Travis's signature custom creations:\n  - *The Punisher War Journal* (Full vintage comic decoupaged cue)\n  - *The Jedi Master* (Machined Star Wars Lightsaber pool cue)\n  - *The Golden Age Lineup* (Championship tournament cues)\n  - *The Smokin' 8 Break Cue* (Custom resin-cast 8-ball series)\n  - *Exotic Inlays & Fluted Grips* (Precision wood lathe artistry)\n- **Interactive Cue Inspector Modal**: High-res inspection with detailed specs (Joint pin, shaft taper, butt wood, balance point, wrap material).\n- **Interactive Custom Cue Commission & Batch Ordering**: Context-aware intake form that shifts between instant batch orders (with local pickup or shipping options), restomod re-skinning intake, and bespoke master commissions.\n- **Interactive Cue Anatomy Diagram**: Educational comic breakdown of pool cue physics and craftsmanship (Tip, ferrule, joint, forearm, wrap, butt sleeve, bumper) with macro photography sync.\n- **Comic Audio Effects Engine**: Synthesized Web Audio comic hits, chalk taps, and crack sounds with instant audio mute toggle.\n- **Meet The Maker Comic Strip & Partnership Model**: The story, craftsmanship philosophy, and clear division of labor between Travis Kloss (bench craft) and Antonio Moses (operations/client concierge).\n\n---\n\n## 🛠️ Tech Stack\n\n- **Runtime & Bundler**: [Vite](https://vitejs.dev/) + TypeScript\n- **Styling**: Vanilla CSS3 (Custom Halftone SVG filters, CSS Grid comic layout, 3D card tilt physics, zero external heavy CSS frameworks)\n- **Audio Engine**: Web Audio API (Zero external audio file latency)\n- **Icons & Graphics**: Pure Comic SVGs & Authentic Cue Photography\n\n---\n\n## 🚀 Quickstart\n\n```bash\n# Install dependencies\nnpm install\n\n# Start development server\nnpm run dev\n\n# Run TypeScript type check\nnpx tsc --noEmit\n\n# Build production bundle\nnpm run build\n```\n\n---\n\n## 📜 License & Credits\n\n- **Cue Maker**: Travis Kloss\n- **Branding & Build**: FahCues"
+    },
+    {
+      "id": "rocksmith-forge",
+      "title": "Rocksmith Forge",
+      "tagline": "Unified 1-App Solution for Rocksmith 2014 CDLC on macOS and Windows",
+      "category": "Desktop & Tools",
+      "badge": "TypeScript",
+      "featured": true,
+      "status": "Maintained",
+      "version": "v1.5.0",
+      "accentColor": "#f59e0b",
+      "glowColor": "rgba(245, 158, 11, 0.35)",
+      "techStack": [
+        "TypeScript"
+      ],
+      "tags": [
+        "typescript",
+        "astp-provenance"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v1.5.0"
+        },
+        {
+          "label": "Last commit",
+          "value": "2026-06-25"
+        },
+        {
+          "label": "Commits",
+          "value": "40"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "CDLC Enabler (Patcher)",
+          "description": "Check and toggle the patch status of Rocksmith 2014 to allow loading custom songs (injects RSBypass on macOS or…"
+        },
+        {
+          "title": "Library Manager & Save Statistics Sync",
+          "description": ""
+        },
+        {
+          "title": "Player Save Statistics Integration",
+          "description": "Automatically scan Steam userdata folders for player profile databases (_prfldb), decrypt the save database on-demand,…"
+        }
+      ],
+      "links": {
+        "github": "https://github.com/St0lenThunda/rocksmith-forge"
+      },
+      "children": [
+        {
+          "name": "client",
+          "tech": [
+            "React",
+            "Vite",
+            "TypeScript"
+          ]
+        },
+        {
+          "name": "server",
+          "tech": [
+            "Express"
+          ]
+        }
+      ],
+      "readmeMarkdown": "# Rocksmith Forge 🎸\n\nRocksmith Forge is a premium, unified desktop-focused companion application designed for **Rocksmith 2014 Remastered** players and creators on macOS and Windows. It provides a single app solution to enable, manage, convert, and assist in creating Custom Downloadable Content (CDLC) with zero manual command line friction.\n\n---\n\n## Key Features\n\n- **CDLC Enabler (Patcher)**: Check and toggle the patch status of Rocksmith 2014 to allow loading custom songs (injects `RSBypass` on macOS or `D3DX9_42.dll` on Windows).\n- **Library Manager & Save Statistics Sync**:\n  - Scan, search, and filter your `dlc` folder.\n  - **Player Save Statistics Integration**: Automatically scan Steam userdata folders for player profile databases (`*_prfldb`), decrypt the save database on-demand, and merge song stats (play counts, accuracy, and mastery levels) dynamically into the library view. Supports Plays and Mastery sorting, and Played/Unplayed progress filters.\n  - **Visual Directory Picker Modal**: Visual disk navigator matching the glassmorphic design system to choose game directories or profile saves, replacing manual path copy-pasting.\n  - Instantly toggle songs active/inactive, or change their AppIDs inline.\n  - **1-Click Duplicate Purger**: Identifies duplicate songs and evaluates them using a priority score matrix (compatible platform formats gain +10 points, active states gain +5 points, resolving ties via modification date) to automatically clean up redundant files.\n- **PC <-> Mac Converter**: Drag-and-drop `.psarc` files into a batch queue to convert songs between Windows (`_p.psarc`) and Mac (`_m.psarc`) platforms.\n- **Creator Assistant (Interactive Pipeline)**:\n  - **Prerequisites Diagnostics**: Real-time checking of the local environment (Python, `pyguitarpro`, `yt-dlp`, FFmpeg, game folder path, and patch bypass state).\n  - **Sourcing Assistant**: One-click YouTube audio searching, downloading, and transcoding to 16-bit 44.1kHz stereo WAV alongside GProTab.net tab scraping.\n  - **Guitar Pro Auto-Compiler**: Automatically converts GP3, GP4, and GP5 files on the backend into Rocksmith-compatible XML arrangements (Lead, Rhythm, Bass).\n  - **Wwise & Pack Guides**: Detailed interactive checklist segments guiding creators through manual conversion and packaging tasks.\n  - **Session Persistence**: Stepper wizard steps and song metadata entries are automatically saved to `localStorage` to survive page refreshes.\n\n---\n\n## Modern Architecture & Codebase Design\n\nThe application follows strict modularity, performance, and security principles:\n\n### 🛠️ Frontend: Plug-and-Play Registry\n- **Dynamic Tool Loading**: Rather than hardcoding sidebar tabs, tools are registered in a central registry.tsx configuration and loaded dynamically on-demand using React `Suspense` and lazy loading.\n- **React Hook Decomposition**: Complex state operations, filter/sort calculators, and API dispatches are separated from render files into domain-specific custom hooks (e.g., `useSourcing`, `useLibrarySongs`, `useLibraryFilters`) keeping all main components below the 500-line limit.\n- **Premium UX Enhancements**:\n  - **Native Modal Dialogs**: Overlays use HTML5 `<dialog>` elements with the declarative `closedby=\"any\"` backdrop close request, including a mouse-coordinate check fallback for Safari.\n  - **Scroll Shadows**: Scrollports (Song table viewport, upload queue) utilize sticky linear gradients that fade in dynamically to indicate scrolled content, backed by `IntersectionObserver` fallbacks.\n  - **Form Validation**: Input fields are styled with `:user-valid` and `:user-invalid` pseudo-classes to highlight validation errors only after interaction.\n  - **Security Sanitization**: Client-side query cleaners and path normalizers block directory traversal (`..`) and shell pipe characters before they are sent to the companion backend.\n\n### ⚙️ Backend: Modular Express Routers\n- **Router Splitting**: The companion backend consists of a minimal bootstrap `server.js` file and five separate Express Router modules under `server/routes/`:\n  - `status.js`: Verifies local environments, Python binaries, and game folder bypasses.\n  - `settings.js`: Configures installation folders and compiler binaries.\n  - `songs.js`: Scans DLC folders, decrypts profile save databases, merges stats, converts format suffixes, and purges duplicates.\n  - `browse.js`: Implements backend directory explorer route to allow visual disk navigation.\n  - `patch.js`: Injects bypass DLLs/dylibs and handles automated macOS Sonoma patches.\n  - `generate.js`: Handles YouTube audio downloads, tab scrapers, and XML compilations.\n- **Dependency Injection**: Configuration states (`config`, `saveConfig`, `upload`) are injected into the routes on boot to prevent circular imports and keep routers isolated.\n\n---\n\n## Technology Stack\n\n- **Frontend**: Vite + React + TypeScript, styled with a custom high-performance, dark-mode glassmorphic CSS system.\n- **Backend Companion**: Express + Node.js server.\n- **Compiler Core**: Python 3.x using the `pyguitarpro` parsing library.\n\n---\n\n## Setup & Getting Started\n\n### Prerequisites\n\n1. **Node.js** installed on your machine.\n2. **Python 3.8+** installed.\n3. **Rocksmith 2014 Remastered** installed via Steam.\n\n### Step 1: Install Node Dependencies\n\nInstall node packages for both the client dashboard and backend companion server:\n\n```bash\n# Install root, client, and server dependencies\nnpm run install:all\n```\n\n### Step 2: Set Up Python Virtual Environment\n\nThe auto-compiler and sourcing assistant run inside a local Python virtual environment in the `server` directory.\n\n#### macOS & Linux Setup:\n```bash\n# 1. Navigate to the server folder\ncd server\n\n# 2. Build the Python virtual environment\npython3 -m venv venv\n\n# 3. Activate the environment\nsource venv/bin/activate\n\n# 4. Install dependencies\npip install pyguitarpro yt-dlp\n\n# 5. Return to the root folder\ncd ..\n```\n\n#### Windows Setup (PowerShell):\n```powershell\n# 1. Navigate to the server folder\ncd server\n\n# 2. Build the Python virtual environment\npython -m venv venv\n\n# 3. Activate the environment\n.\\venv\\Scripts\\Activate.ps1\n\n# 4. Install dependencies\npip install pyguitarpro yt-dlp\n\n# 5. Return to the root folder\ncd ..\n```\n\n---\n\n## Running the Application\n\nTo start the React/Vite development server (port `5173`) and the companion Express API server (port `3003`) concurrently, run:\n\n```bash\nnpm start\n```\n\nOpen your browser and navigate to `http://localhost:5173` to access the Rocksmith Forge dashboard.\n\n## Contents (2)\n\n- **client**\n- **server**"
+    },
+    {
+      "id": "knightfall",
+      "title": "Knightfall",
+      "tagline": "Knightfall is a modern chess web application focused on skill development through deep analytics.",
+      "category": "Web Applications",
+      "badge": "Vue 3 · Vite · Pinia",
+      "featured": true,
+      "status": "v0.46.0 (\"Mobile-First Redesign & UX Polish\")",
+      "version": "v0.46.0",
+      "accentColor": "#a855f7",
+      "glowColor": "rgba(168, 85, 247, 0.35)",
+      "techStack": [
+        "Vue 3",
+        "Vite",
+        "Pinia",
+        "Vue Router",
+        "Supabase",
+        "chess.js",
+        "TypeScript",
+        "Vitest"
+      ],
+      "tags": [
+        "vue-3",
+        "vite",
+        "pinia",
+        "vue-router",
+        "supabase",
+        "chess-js",
+        "typescript",
+        "vitest",
+        "astp-provenance"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v0.46.0"
+        },
+        {
+          "label": "Last commit",
+          "value": "2026-06-24"
+        },
+        {
+          "label": "Commits",
+          "value": "137"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Cathedral of Analysis",
+          "description": "A premium, atmospheric landing experience with real-time strategic previews"
+        },
+        {
+          "title": "Divining the Blade",
+          "description": "Interactive mini-board showcasing AI-powered tactical divination"
+        },
+        {
+          "title": "The Warrior's Signature",
+          "description": "Visual representation of your \"Weakness DNA\" via a stained-glass radar chart"
+        }
+      ],
+      "links": {
+        "github": "https://github.com/St0lenThunda/Knightfall"
+      },
+      "readmeMarkdown": "# ♞ Knightfall\n\n> **Version**: v0.44.1 (\"Refactoring & Store TypeScript Strictness\")\n> **Build Status**: 🟢 100% Unit Test Pass Rate\n\n---\n\n## Overview\n\nKnightfall is a modern chess web application focused on **skill development through deep analytics**. It combines an interactive chess engine, AI-powered coaching, adaptive puzzle training, and persistent player profiles into a single cohesive experience. Every session you play feeds a living Weakness DNA model that directs your training toward your actual blind spots through a thematic, high-fidelity \"Cathedral of Analysis\" interface.\n\n## 📸 A Guided Tour of Knightfall\n\n<details open>\n<summary><b>1. Onboard Assessment</b></summary>\n<br/>\n<p align=\"center\">\n  <img src=\"./public/screenshots/00-onboarding.png\" alt=\"Onboard Assessment\" width=\"800\"/>\n</p>\n<p>\n<i>Begin your journey by declaring your skill level and completing an initial assessment puzzle to seed your Weakness DNA.</i>\n</p>\n</details>\n\n<details>\n<summary><b>2. Strategic Briefing (Home)</b></summary>\n<br/>\n<p align=\"center\">\n  <img src=\"./public/screenshots/01-cathedral.png\" alt=\"Strategic Briefing Dashboard\" width=\"800\"/>\n</p>\n<p>\n<i>The moment you enter Knightfall, you are greeted by your Strategic Briefing. Here, your Weakness DNA is calculated, and your daily training regimen is forged.</i>\n</p>\n</details>\n\n<details>\n<summary><b>3. Engaging in Combat (Play)</b></summary>\n<br/>\n<p align=\"center\">\n  <img src=\"./public/screenshots/02-play.png\" alt=\"Live Gameplay\" width=\"800\"/>\n</p>\n<p>\n<i>Play against a highly tuned Stockfish engine wrapped in medieval gothic aesthetics. Every move is tracked and fed into your profile's heuristic engine.</i>\n</p>\n</details>\n\n<details>\n<summary><b>4. The Oracle's Review (Analysis)</b></summary>\n<br/>\n<p align=\"center\">\n  <img src=\"./public/screenshots/03-analysis.png\" alt=\"AI Coaching Analysis\" width=\"800\"/>\n</p>\n<p>\n<i>Post-game, the Oracle analyzes your blunders. It doesn't just give you engine lines; it provides narrative, strategic coaching to help you understand the 'why' behind the mistakes.</i>\n</p>\n</details>\n\n<details>\n<summary><b>5. Siege Trials (Puzzles)</b></summary>\n<br/>\n<p align=\"center\">\n  <img src=\"./public/screenshots/04-puzzles.png\" alt=\"Siege Trials Training\" width=\"800\"/>\n</p>\n<p>\n<i>Adaptive puzzle queue driven by your Weakness DNA. Train specific tactical motifs with a progressive hint system and detailed feedback.</i>\n</p>\n</details>\n\n---\n\n## Features\n\n### 🏛️ The Cathedral (Home)\n- **Cathedral of Analysis** — A premium, atmospheric landing experience with real-time strategic previews\n- **Divining the Blade** — Interactive mini-board showcasing AI-powered tactical divination\n- **The Warrior's Signature** — Visual representation of your \"Weakness DNA\" via a stained-glass radar chart\n\n### ♟ Play\n- Play against a Stockfish-powered chess engine with configurable difficulty\n- Real-time legal move highlights, drag-and-drop piece input, and promotion dialogs\n- Game Over screen with result breakdown and a **Review Game** button\n- Anti-cheat heuristics measuring move time variance\n- **Gothic Iconography** — A fully thematic navigation system utilizing medieval artifacts\n\n### 🔮 Analysis & The Oracle\n- Full game replay with forward/backward navigation\n- **The Oracle's Review** — AI coaching panel providing professional, strategic narratives (not just engine moves)\n- PGN import for analyzing games from external sources\n- Stockfish engine integration with best-move suggestions\n\n### ⚒️ Stratagem Forge & Shadow Realm\n- Adaptive puzzle queue driven by your **Weakness DNA** category\n- **Shadow Realm (SRS)** — Hyper-personalized tactical training that harvests your actual blunders and serves them back as spaced-repetition drills\n- **DNA Clinic** — Instant tactical prescriptions based on recent gameplay patterns\n- Multi-step tactical puzzles with automated opponent responses\n- Progressive hint system: text hint → highlighted piece → directional arrow\n- Mate-in-X and move-count indicators per puzzle\n- Puzzle skip tracking records failed attempts to Supabase\n\n### 👤 Profile & Identity\n- User authentication via Supabase (email/password)\n- **Cross-Platform Sync** — Import handles from Lichess and Chess.com to unify your \"DNA\"\n- Real-time profile editor for username and external handle updates\n- **Weakness DNA radar chart** — 6-axis spider chart blending puzzle failure themes and game loss patterns\n- Win/Loss/Draw donut chart with opening stats\n- Rating history line chart\n- Activity heatmap (last 12 weeks)\n- Recent games list\n- **Badge system** — tiered chess titles with milestone, DNA-mastery, streak, and ritual badges\n\n### 🔔 Global UI & HUD\n- **Ghostly Terminal (HUD)** — Real-time telemetry for admins: AI cache hits, engine NPS, memory usage, and token costs\n- App-wide toast system replacing all browser `alert()` calls\n- Four variants: `success`, `error`, `warning`, `info`\n- Contextual toasts for: login/logout, puzzle results, profile saves, hint display, PGN errors\n\n---\n\n## Tech Stack\n\n| Layer | Technology |\n|-------|-----------|\n| Frontend Framework | Vue 3 (Composition API, `<script setup>`) |\n| Language | TypeScript |\n| State Management | Pinia |\n| Routing | Vue Router 4 |\n| Build Tool | Vite |\n| Chess Engine | Stockfish (Web Worker via `engineStore`) |\n| AI Coaching | LLM API (`llmApi.ts`) |\n| Backend / Auth / DB | Supabase (PostgreSQL + Row-Level Security) |\n| Styling | Vanilla CSS with custom design tokens |\n\n---\n\n## Architecture\n\n```\nsrc/\n├── api/\n│   ├── llmApi.ts          # AI coaching generation\n│   ├── puzzleApi.ts       # Puzzle fetch & batch logic\n│   └── supabaseClient.ts  # Supabase singleton\n├── components/\n│   ├── AuthModal.vue      # Login / Signup modal\n│   ├── ChessBoard.vue     # Board renderer (highlights, arrows, SVG overlay)\n│   ├── SideNav.vue        # Navigation sidebar\n│   └── ToastProvider.vue  # Global toast overlay\n├── stores/\n│   ├── engineStore.ts     # Stockfish Web Worker bridge\n│   ├── gameStore.ts       # Chess.js game state, move history, anti-cheat\n│   ├── settingsStore.ts   # Sound, theme preferences\n│   ├── uiStore.ts         # Global toast notification queue\n│   └── userStore.ts       # Auth session, profile, puzzle attempts, badge logic\n├── views/\n│   ├── AnalysisView.vue   # Game analysis + AI coaching\n│   ├── HomeView.vue       # Dashboard\n│   ├── PlayView.vue       # Live game vs engine\n│   ├── ProfileView.vue    # Player profile, charts, badges\n│   └── PuzzlesView.vue    # Puzzle training\n└── data/\n    └── puzzles.json       # Local puzzle dataset\n```\n\n---\n\n## Database Schema (Supabase)\n\n### `profiles`\n| Column | Type | Notes |\n|--------|------|-------|\n| `id` | UUID | FK → `auth.users` |\n| `username` | TEXT | Editable via profile editor |\n| `rating` | INTEGER | Game Elo rating |\n| `puzzle_rating` | INTEGER | Separate puzzle Elo (K=32 standard formula) |\n| `avatar_url` | TEXT | Optional |\n\n### `matches`\n| Column | Type | Notes |\n|--------|------|-------|\n| `id` | UUID | |\n| `white_id` | UUID | FK → `profiles` |\n| `black_id` | UUID | FK → `profiles` |\n| `result` | TEXT | `1-0`, `0-1`, `1/2-1/2` |\n| `pgn` | TEXT | Full game record |\n\n### `puzzle_attempts`\n| Column | Type | Notes |\n|--------|------|-------|\n| `id` | UUID | |\n| `user_id` | UUID | FK → `auth.users` |\n| `puzzle_id` | TEXT | |\n| `solved` | BOOLEAN | |\n| `attempts` | INTEGER | Number of wrong guesses + 1 |\n| `time_taken_seconds` | INTEGER | Wall clock from load to solve/skip |\n| `hints_used` | INTEGER | Level 1 and/or level 2 hint presses |\n| `themes` | TEXT[] | Copied from puzzle metadata |\n\n---\n\n## Badge System\n\nKnightfall uses a **four-pillar badge system**:\n\n### 🏅 Pillar 1 — Milestone Badges\nUnlocked by crossing numeric thresholds:\n- 🎯 First Win, 🏁 10 / 50 / 100 Games Played\n- 🧩 10 / 100 Puzzles Solved\n- 📈 Rating milestones: 1200 / 1400 / 1600 / 1800 / 2000\n\n### 🧬 Pillar 2 — DNA Mastery Badges\nUnlocked by measurable skill improvement in your tracked weakness:\n- 🧬 **Endgame Surgeon** — 80%+ endgame puzzle solve rate (min 20 attempts)\n- ⚡ **Speed Tactician** — Average puzzle solve time under 15s over 10 puzzles\n- 🔬 **Blind Spot Conquered** — Weakness category solve rate improved by 30%+ over time\n\n### 🔥 Pillar 3 — Streak & Ritual Badges\nUnlocked by consistent behavioral patterns:\n- 🔥 **Iron Will** — 7-day puzzle streak without skipping\n- 🌙 **Midnight Tactician** — 10 puzzles solved after midnight\n- 📅 **Monday Warrior** — Won a game every Monday for 4 consecutive weeks\n- 🌅 **Dawn Patrol** — Played 5 games before 8am\n\n### 👑 Pillar 4 — Tiered Chess Titles (Prestige Rank)\nA progressive rank ladder replacing the static \"PRO\" badge:\n\n| Title | Symbol | Requirement |\n|-------|--------|-------------|\n| Pawn | ♟ | Default on signup |\n| Knight | ♞ | 10 games + 1200 puzzle rating + Level 2 |\n| Bishop | ♝ | 25 games + 1300 puzzle rating + 1 mastery badge + Level 3 |\n| Rook | ♜ | 50 games + 1400 rating + 1300 puzzle rating + 3 mastery badges + Level 5 |\n| Queen | ♛ | 100 games + 1500 rating + 1400 puzzle rating + 5 mastery badges + Level 10 |\n| King | ♚ | 200 games + 1700 rating + 1600 puzzle rating + 8 mastery badges + Level 20 |\n| Grandmaster | ✦ | 500 games + 2000 rating + 1800 puzzle rating + Level 50 |\n\n---\n\n## Future Roadmap\n\n- [ ] **Real-time Multiplayer** — Supabase Realtime Channels for live matchmaking and game streaming\n- [ ] **Mortal Engine Validation** — Advanced Stockfish layer to ensure all harvested blunders are 100% winnable before serving as drills\n- [ ] **Narrative Event Badges** — Story-driven badges awarded for specific in-game moments:\n  - 📖 *\"The Comeback\"* — Won after being down a queen's worth of material\n  - 🗡️ *\"Opening Theory Broke\"* — Won with no recognized opening for 10+ moves\n  - 🏆 *\"Perfect Run\"* — 5 consecutive puzzles: no hints, no mistakes, first attempt\n- [ ] **Opening Explorer** — Interactive tree of user's most-played openings with ECO codes\n- [ ] **Anti-Cheat Edge Functions** — Migrate client-side heuristics to server-side Supabase Edge Functions\n- [ ] **Mobile PWA** — Progressive Web App manifest + offline puzzle mode\n\n---\n\n## Setup\n\n```bash\n# Install dependencies\nnpm install\n\n# Start dev server\nnpm run dev\n\n# Build for production\nnpm run build\n```\n\n### Environment Variables\nCreate `.env.local`:\n```\nVITE_SUPABASE_URL=your_supabase_project_url\nVITE_SUPABASE_ANON_KEY=your_supabase_anon_key\n```"
+    },
+    {
+      "id": "spectral-suite",
+      "title": "Spectral Suite",
+      "tagline": "The project is currently in a stable state with a major refactor of the ChordCapture module into a unified \"Session View\".",
+      "category": "Audio & DSP",
+      "badge": "VitePress · Vitest · Playwright",
+      "featured": true,
+      "status": "Maintained",
+      "version": "v1.2.0",
+      "accentColor": "#ec4899",
+      "glowColor": "rgba(236, 72, 153, 0.35)",
+      "techStack": [
+        "VitePress",
+        "Vitest",
+        "Playwright",
+        "Render",
+        "TypeScript"
+      ],
+      "tags": [
+        "vitepress",
+        "vitest",
+        "playwright",
+        "render",
+        "typescript"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v1.2.0"
+        },
+        {
+          "label": "Last commit",
+          "value": "2026-04-19"
+        },
+        {
+          "label": "Commits",
+          "value": "140"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "ContextDrawer Component",
+          "description": "A reusable, responsive drawer (Side Panel on Desktop, Bottom Sheet on Mobile)."
+        },
+        {
+          "title": "Contextual Integration",
+          "description": ""
+        },
+        {
+          "title": "Chord Forge",
+          "description": "Accessible via the \"Forge\" button or by clicking a chord in the ledger."
+        }
+      ],
+      "links": {
+        "github": "https://github.com/St0lenThunda/spectral-suite"
+      },
+      "readmeMarkdown": "# 📌 Project Status: Pinned (Jan 15, 2026)\n\n**Last Active Workflow:** Session View Transformation (ChordCapture)\n\nThe project is currently in a stable state with a major refactor of the **ChordCapture** module into a unified **\"Session View\"**. This view integrates the functionality of *Chord Forge* and *Scale Sleuth* into contextual drawers, creating a seamless \"Smart Context\" experience.\n\n### ✅ Recent Accomplishments\n1.  **Rebranding to Session View**:\n    -   `ChordCaptureModule` is now the primary interface for harmonic analysis.\n    -   Standalone `ChordForge` and `ScaleSleuth` routes are hidden/deprecated in favor of the integrated panels.\n\n2.  **Smart Context Drawers**:\n    -   **ContextDrawer Component**: A reusable, responsive drawer (Side Panel on Desktop, Bottom Sheet on Mobile).\n    -   **Contextual Integration**:\n        -   **Chord Forge**: Accessible via the \"Forge\" button or by clicking a chord in the ledger. Used for *Editing* voicings.\n        -   **Scale Sleuth**: Accessible via the \"Analysis\" footer. Used for *Harmonic Context*.\n\n3.  **Maximize & Advanced Features**:\n    -   Drawers can be maximized to full screen.\n    -   **Restored Functionality**:\n        -   **Scale Sleuth**: CAGED System visualization (Heat Map colors) and Interval/Degree toggles are fully functional in maximized mode.\n        -   **Chord Forge**: Alternate Voicing Algorithm allows generating playable guitar voicings (Rose/Cyan/Emerald themes) in maximized mode.\n\n4.  **Accessible Auto-Capture**:\n    -   Implemented a \"Magic Hold\" feature for users unable to strum and click simultaneously.\n    -   Holding a stable chord for **2 seconds** automatically triggers \"Freeze/Pause\", capturing the chord to the ledger.\n    -   Visual progress indicator added to the Pause button.\n\n### 🚧 Next Steps / Known Issues\n-   **Mobile Layout**: While `ContextDrawer` handles mobile well, the main \"Session View\" grid needs further refinement for small screens (overflow handling).\n-   **Routing Cleanup**: The router still contains standalone routes for Forge/Sleuth that could be removed or strictly redirected.\n-   **Academy Integration**: Spectral Academy was reordered but deep integration with the new \"Session View\" (e.g., launching a lesson from a detected chord) is a future goal.\n\n---\n\n# Spectral Suite\n\nA modular music analysis suite providing real-time audio processing and visualization tools.\n\n## 🎵 Overview\n\nSpectral Suite is a comprehensive monorepo containing multiple specialized music analysis tools:\n\n- **AuraTune Pro** - Immersive pitch detection and visual performance tool\n- **Session View (formerly ChordCapture)** - Real-time harmonic recognition with integrated Editing (Forge) and Analysis (Sleuth)\n- **Pocket Engine Pro** - Rhythm and timing diagnostics with polyrhythmic grids\n- **Frequency Flow** - Engineering-grade spectral visualization\n- **Track Tracer** - Forensic audio analysis (BPM, key, structure)\n- **Spectral Academy** - Interactive lessons to learn music theory by doing. **See LESSONS.md for a full curriculum.**\n- **Tonic** - Unified dashboard for all tools\n\n## 🏗️ Monorepo Structure\n\n```\nspectral-suite/\n├── apps/                 # Individual applications\n│   ├── 01-auratune/\n│   ├── 02-chordcapture/ # (Session View)\n│   ├── 03-frequencyflow/\n│   ├── 04-tracktracer/\n│   ├── 07-pocket-engine/\n│   ├── 09-scalesleuth/  # (Logic only, UI moved to Panels)\n│   ├── tonic/           # Main dashboard app (Unified entry point)\n│   └── director/        # Legacy dashboard\n├── packages/\n│   └── core/            # Shared audio processing library\n└── package.json         # Root workspace configuration\n```\n\n## ✨ Recent Features\n\n### Toast Notification System\n- Non-intrusive fixed-position notifications\n- Automatic dismiss with configurable duration\n- Quick-fix action buttons for common issues\n\n### Audio Diagnostics\n- Real-time input health monitoring\n- Detects: suspended context, mic denied, no input, gate blocking\n- Pro Audio Mode toggle (disables browser audio processing)\n\n### Performance Optimizations\n- **PitchNodePool** - Singleton pitch worklet with reference counting\n- **Debounced lifecycle** - Prevents HMR freezes during development\n- **Lightweight volume polling** - Direct AnalyserNode reads instead of duplicate worklets\n\n### 🧪 Test Infrastructure (New!)\n- **E2E Testing Suite** - Comprehensive Playwright tests for critical user flows (\"Golden Paths\").\n- **Robust Mocking** - \"Clean Injection\" audio mocking prevents spectral smearing and ensures deterministic tests.\n- **State Snapshotting** - \"Freeze\" workflow verification using DOM state snapshots to validate complex logic without flakiness.\n\n### Core Audio Engine 2.0\n- **Slash Chord Support** - True bass detection allows identifying inversions (e.g., `C/E`) and complex voicings.\n- **Polyphonic Buffering** - `useChordCapture` now intelligently buffers inputs to support strummed chords vs. arpeggios.\n- **Octave-Aware Analysis** - `usePolyPitch` preserves octave data (`C3` vs `C4`) for accurate voicing reconstruction.\n\n## 🚀 Getting Started\n\n### Prerequisites\n\n- Node.js 18+ \n- npm 8+\n\n### Installation\n\n```bash\n# Clone the repository\ngit clone https://github.com/YOUR_USERNAME/spectral-suite.git\ncd spectral-suite\n\n# Install dependencies for all packages\nnpm install\n```\n\n### Development\n\nRun the unified Tonic dashboard:\n\n```bash\n# Run Tonic\nnpm run dev:tonic\n```\n\n## 📦 Packages\n\n### @spectralsuite/core\n\nShared audio processing library containing:\n- Audio engine with Web Audio API integration\n- `SynthEngine` for tone generation and audio sequencing\n- Pitch detection algorithms with reactive noise gate\n- Chord recognition and functional analysis\n- Scale analysis with modal identification\n- Reusable UI components (24-fret Fretboard, InfoPanel, MorphContainer)\n\n## 🛠️ Tech Stack\n\n- **Framework**: Vue 3 with TypeScript\n- **Build Tool**: Vite\n- **Styling**: Tailwind CSS\n- **Audio**: Web Audio API, Meyda, Tonal.js\n- **Monorepo**: npm workspaces\n\n## 📝 License\n\nMIT"
+    },
+    {
+      "id": "quasar",
+      "title": "Quasar",
+      "tagline": "A collection of 4 projects",
+      "category": "Desktop & Tools",
+      "badge": "4 sub-projects",
+      "featured": false,
+      "status": "Collection",
+      "version": "4 projects",
+      "accentColor": "#8b5cf6",
+      "glowColor": "rgba(139, 92, 246, 0.35)",
+      "techStack": [],
+      "tags": [],
+      "metrics": [
+        {
+          "label": "Sub-projects",
+          "value": "4"
+        },
+        {
+          "label": "Last commit",
+          "value": "No git history"
+        },
+        {
+          "label": "Stack",
+          "value": "0 technologies"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Lister",
+          "description": "Quasar · Electron"
+        },
+        {
+          "title": "Quasar_PP8",
+          "description": "Quasar · Electron"
+        },
+        {
+          "title": "StolenThunda.github.io",
+          "description": "Sub-project"
+        }
+      ],
+      "links": {},
+      "children": [
+        {
+          "name": "Lister",
+          "tech": [
+            "Quasar",
+            "Electron"
+          ],
+          "url": "https://github.com/StolenThunda/Lister.git"
+        },
+        {
+          "name": "Quasar_PP8",
+          "tech": [
+            "Quasar",
+            "Electron"
+          ],
+          "url": "https://github.com/StolenThunda/Quasar_PP8.git"
+        },
+        {
+          "name": "StolenThunda.github.io",
+          "tech": [],
+          "url": "https://github.com/StolenThunda/StolenThunda.github.io.git"
+        },
+        {
+          "name": "awesome-todo",
+          "tech": [
+            "Quasar"
+          ],
+          "url": "https://github.com/StolenThunda/awesome-todo.git"
+        }
+      ],
+      "readmeMarkdown": "# Quasar\n\nA collection of 4 projects\n\n## Contents (4)\n\n- **Lister** — Quasar · Electron\n- **Quasar_PP8** — Quasar · Electron\n- **StolenThunda.github.io**\n- **awesome-todo** — Quasar"
+    },
+    {
+      "id": "omnilearn",
+      "title": "OmniLearn",
+      "tagline": "A subject-agnostic learning system designed for self-teaching complex subjects (Spanish, Chess, Rust) through intelligent content…",
+      "category": "Learning",
+      "badge": "Vue 3 · Vite · Pinia",
+      "featured": false,
+      "status": "Scaffold",
+      "version": "v0.1.0",
+      "accentColor": "#3b82f6",
+      "glowColor": "rgba(59, 130, 246, 0.35)",
+      "techStack": [
+        "Vue 3",
+        "Vite",
+        "Pinia",
+        "Vue Router",
+        "TypeScript"
+      ],
+      "tags": [
+        "vue-3",
+        "vite",
+        "pinia",
+        "vue-router",
+        "typescript",
+        "astp-provenance"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v0.1.0"
+        },
+        {
+          "label": "Last commit",
+          "value": "No git history"
+        },
+        {
+          "label": "Stack",
+          "value": "5 technologies"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Core",
+          "description": "Vue 3 + Vite"
+        },
+        {
+          "title": "State",
+          "description": "Pinia (Single Source of Truth)"
+        },
+        {
+          "title": "Styling",
+          "description": "Vanilla CSS (Premium Glassmorphism)"
+        }
+      ],
+      "links": {},
+      "readmeMarkdown": "# OmniLearn\n\nA subject-agnostic learning system designed for self-teaching complex subjects (Spanish, Chess, Rust) through intelligent content ingestion and modular visualization.\n\n## 🚀 Vision\nOmniLearn is built on the **Spectral Suite Architecture**, emphasizing plug-and-play modularity and premium aesthetics. It treats the learning process as a modular workspace where specialized \"Adapters\" handle different domains.\n\n## 🏗️ Architecture\n- **Core**: Vue 3 + Vite\n- **State**: Pinia (Single Source of Truth)\n- **Styling**: Vanilla CSS (Premium Glassmorphism)\n- **Intelligence**: RAG-ready ingestion layer\n\n## 🛠️ Getting Started\n\n```bash\n# Install dependencies\nnpm install\n\n# Run development server\nnpm run dev\n```\n\n## 📚 Subject Adapters\n- **Language**: Interactive drills and contextual translation.\n- **Strategy**: Spatial analysis and tactical board states (Chess).\n- **Technical**: Integrated code execution and logic verification (Rust).\n\n---\n*Created via Antigravity Genesis Workflow*"
+    },
+    {
+      "id": "ios-training",
+      "title": "iOS Training Lab",
+      "tagline": "A collection of 49 projects",
+      "category": "Mobile & AI",
+      "badge": "49 sub-projects",
+      "featured": false,
+      "status": "Collection",
+      "version": "49 projects",
+      "accentColor": "#38bdf8",
+      "glowColor": "rgba(56, 189, 248, 0.35)",
+      "techStack": [
+        "Swift",
+        "CoreML"
+      ],
+      "tags": [
+        "swift",
+        "coreml"
+      ],
+      "metrics": [
+        {
+          "label": "Sub-projects",
+          "value": "49"
+        },
+        {
+          "label": "Last commit",
+          "value": "No git history"
+        },
+        {
+          "label": "Stack",
+          "value": "2 technologies"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "AR Ruler",
+          "description": "Swift"
+        },
+        {
+          "title": "ARDicee",
+          "description": "Swift"
+        },
+        {
+          "title": "AutoLayout-iOS13",
+          "description": "Swift"
+        }
+      ],
+      "links": {},
+      "children": [
+        {
+          "name": "AR Ruler",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "ARDicee",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "AutoLayout-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/AutoLayout-iOS13.git"
+        },
+        {
+          "name": "BMI-Calculator-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/BMI-Calculator-iOS13.git"
+        },
+        {
+          "name": "Business Card",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "ByteCoin-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/StolenThunda/ByteCoin-iOS13.git"
+        },
+        {
+          "name": "Calc-AutoLayout-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/AutoLayout-iOS13.git"
+        },
+        {
+          "name": "Calculator-Advanced-Swift-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Calculator-Advanced-Swift-iOS13.git"
+        },
+        {
+          "name": "Calculator-Layout-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Calculator-Layout-iOS13.git"
+        },
+        {
+          "name": "Calculator-Layout-iOS13-Completed",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Calculator-Layout-iOS13-Completed.git"
+        },
+        {
+          "name": "ClassesDemo",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Clima-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Clima-iOS13.git"
+        },
+        {
+          "name": "Clima-iOS13-Completed",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Clima-iOS13-Completed.git"
+        },
+        {
+          "name": "Computed Props",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Destini-LayoutPractice-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Destini-LayoutPractice-iOS13.git"
+        },
+        {
+          "name": "Destini-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Destini-iOS13.git"
+        },
+        {
+          "name": "Destini-iOS13-Completed",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Destini-iOS13-Completed.git"
+        },
+        {
+          "name": "Dicee-SwiftUI",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Dicee-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Dicee-iOS13.git"
+        },
+        {
+          "name": "EggTimer-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/EggTimer-iOS13.git"
+        },
+        {
+          "name": "FlappySwift",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/fullstackio/FlappySwift.git"
+        },
+        {
+          "name": "Flash-Chat-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Flash-Chat-iOS13.git"
+        },
+        {
+          "name": "Haxor News",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "I Am Poor",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "I Am Rich",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "I Am Rich2",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "ImageClassifier2.playground",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "ImageRecognitionModelMaker.playground",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "InspoQuotes-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/InspoQuotes-iOS13.git"
+        },
+        {
+          "name": "Magic Paper",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Magic-8-Ball-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Magic-8-Ball-iOS13.git"
+        },
+        {
+          "name": "OptionalsDemo",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Pet Classifier",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Poke3",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Protocols Delegates",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Protocols Demo",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Quizzler-MultipleChoice-iOS13-Completed",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Quizzler-MultipleChoice-iOS13-Completed.git"
+        },
+        {
+          "name": "Quizzler-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Quizzler-iOS13.git"
+        },
+        {
+          "name": "Quizzler-iOS13 Multiple-Choice-Self",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Quizzler-iOS13.git"
+        },
+        {
+          "name": "SeeFood",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "StructsVsClasses",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "SwiftAccessLevels",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/londonappbrewery/SwiftAccessLevels.git"
+        },
+        {
+          "name": "Tipsy-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Tipsy-iOS13.git"
+        },
+        {
+          "name": "Todoey-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Todoey-iOS13.git"
+        },
+        {
+          "name": "TwatSplain.playground",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Twittermenti-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Twittermenti-iOS13"
+        },
+        {
+          "name": "WhatFlower",
+          "tech": [
+            "Swift"
+          ]
+        },
+        {
+          "name": "Xylophone-iOS13",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/appbrewery/Xylophone-iOS13.git"
+        },
+        {
+          "name": "swift-2048",
+          "tech": [
+            "Swift"
+          ],
+          "url": "https://github.com/austinzheng/swift-2048"
+        }
+      ],
+      "readmeMarkdown": "# iOS Training Lab\n\nA collection of 49 projects\n\n**Stack:** Swift, CoreML\n\n## Contents (49)\n\n- **AR Ruler** — Swift\n- **ARDicee** — Swift\n- **AutoLayout-iOS13** — Swift\n- **BMI-Calculator-iOS13** — Swift\n- **Business Card** — Swift\n- **ByteCoin-iOS13** — Swift\n- **Calc-AutoLayout-iOS13** — Swift\n- **Calculator-Advanced-Swift-iOS13** — Swift\n- **Calculator-Layout-iOS13** — Swift\n- **Calculator-Layout-iOS13-Completed** — Swift\n- **ClassesDemo** — Swift\n- **Clima-iOS13** — Swift\n- **Clima-iOS13-Completed** — Swift\n- **Computed Props** — Swift\n- **Destini-LayoutPractice-iOS13** — Swift\n- **Destini-iOS13** — Swift\n- **Destini-iOS13-Completed** — Swift\n- **Dicee-SwiftUI** — Swift\n- **Dicee-iOS13** — Swift\n- **EggTimer-iOS13** — Swift\n- **FlappySwift** — Swift\n- **Flash-Chat-iOS13** — Swift\n- **Haxor News** — Swift\n- **I Am Poor** — Swift\n- **I Am Rich** — Swift\n- **I Am Rich2** — Swift\n- **ImageClassifier2.playground** — Swift\n- **ImageRecognitionModelMaker.playground** — Swift\n- **InspoQuotes-iOS13** — Swift\n- **Magic Paper** — Swift\n- **Magic-8-Ball-iOS13** — Swift\n- **OptionalsDemo** — Swift\n- **Pet Classifier** — Swift\n- **Poke3** — Swift\n- **Protocols Delegates** — Swift\n- **Protocols Demo** — Swift\n- **Quizzler-MultipleChoice-iOS13-Completed** — Swift\n- **Quizzler-iOS13** — Swift\n- **Quizzler-iOS13 Multiple-Choice-Self** — Swift\n- **SeeFood** — Swift\n- **StructsVsClasses** — Swift\n- **SwiftAccessLevels** — Swift\n- **Tipsy-iOS13** — Swift\n- **Todoey-iOS13** — Swift\n- **TwatSplain.playground** — Swift\n- **Twittermenti-iOS13** — Swift\n- **WhatFlower** — Swift\n- **Xylophone-iOS13** — Swift\n- **swift-2048** — Swift"
+    },
+    {
+      "id": "diamondmind",
+      "title": "DiamondMind",
+      "tagline": "DiamondMind — TypeScript",
+      "category": "Games & Sports",
+      "badge": "TypeScript",
+      "featured": false,
+      "status": "Scaffold",
+      "version": "—",
+      "accentColor": "#14b8a6",
+      "glowColor": "rgba(20, 184, 166, 0.35)",
+      "techStack": [
+        "TypeScript"
+      ],
+      "tags": [
+        "typescript"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "—"
+        },
+        {
+          "label": "Last commit",
+          "value": "No git history"
+        },
+        {
+          "label": "Stack",
+          "value": "1 technologies"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Tech stack",
+          "description": "TypeScript"
+        }
+      ],
+      "links": {},
+      "readmeMarkdown": "# DiamondMind\n\nDiamondMind — TypeScript\n\n**Stack:** TypeScript\n\nNo README was found for this project yet. Add a `README.md` and it will be ingested automatically."
+    },
+    {
+      "id": "tablerun",
+      "title": "TableRun",
+      "tagline": "Offline-first tournament, bracket, and venue table manager.",
+      "category": "Web Applications",
+      "badge": "Vue 3 · Vite · Pinia",
+      "featured": false,
+      "status": "Phase 10 — Progressive Disclosure Conversion Portal, 5-Mode Interactive Sandbox…",
+      "version": "v0.14.0",
+      "accentColor": "#06b6d4",
+      "glowColor": "rgba(6, 182, 212, 0.35)",
+      "techStack": [
+        "Vue 3",
+        "Vite",
+        "Pinia",
+        "Dexie.js",
+        "Netlify",
+        "PWA",
+        "TypeScript",
+        "Vitest"
+      ],
+      "tags": [
+        "vue-3",
+        "vite",
+        "pinia",
+        "dexie-js",
+        "netlify",
+        "pwa",
+        "typescript",
+        "vitest",
+        "astp-provenance"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v0.14.0"
+        },
+        {
+          "label": "Last commit",
+          "value": "2026-10-30"
+        },
+        {
+          "label": "Commits",
+          "value": "28"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Zero-Signal Basements",
+          "description": "Pool halls, dive bars, and convention centers often have dead-zone Wi-Fi and cell reception."
+        },
+        {
+          "title": "Player Friction",
+          "description": "Players drinking at a table shouldn't need an account, password, or app store download to see their next match."
+        },
+        {
+          "title": "Bar TV Utility",
+          "description": "Venues need physical Table Allocation (\"Table 3: Dave vs."
+        }
+      ],
+      "links": {
+        "github": "https://github.com/St0lenThunda/TableRun"
+      },
+      "readmeMarkdown": "# TableRun 🎱\n\n> **Offline-first tournament, bracket, and venue table manager.**\n> Designed for pool leagues and venues, with zero logins, instant Bar TV signage, and seamless expansion to any tournament sport.\n\n---\n\n## ⚡ The Core Problem TableRun Solves\n\nCloud-based tournament tools (like Challonge) break down in the real world:\n- **Zero-Signal Basements**: Pool halls, dive bars, and convention centers often have dead-zone Wi-Fi and cell reception.\n- **Player Friction**: Players drinking at a table shouldn't need an account, password, or app store download to see their next match.\n- **Bar TV Utility**: Venues need physical **Table Allocation** (*\"Table 3: Dave vs. Sarah\"*) and **On-Deck Queues** clearly visible on venue screens alongside bar promos.\n\nTableRun runs **100% offline**, saves locally using Dexie.js (IndexedDB), and formats matches for both the Tournament Director's laptop and full-screen venue displays.\n\n---\n\n## 🏗️ Architectural Foundations\n\nBuilt with maximum architectural parity to the **Spectral Suite** ecosystem:\n- **Core Framework**: Vue 3 (`<script setup lang=\"ts\">`)\n- **State Management**: Pinia stores with strict Single Source of Truth (SSOT)\n- **Local Persistence**: Dexie.js (IndexedDB) with zero-cloud requirement\n- **Design System**: Vanilla CSS Glassmorphism & High-Contrast Display Mode\n- **Rules Engine**: Decoupled bracket algorithms (Single/Double Elimination, Round Robin, Swiss)\n\n---\n\n## 🏷️ Bracket Codes & Abbreviations Reference\n\nTableRun utilizes standardized, compact codes on bracket cards, table indicators, and mobile views:\n\n| Category | Code | Meaning |\n| :--- | :--- | :--- |\n| **Single Elimination** | `R{round}-M{match}` | Round and Match number (e.g. `R1-M1`, `R2-M3`). |\n| **Winners Bracket** | `W{round}-M{match}` | Winners bracket round and match (e.g. `W1-M1`, `W2-M2`). |\n| **Winners Finals** | `WF` | Concluding match of the undefeated Winners bracket. |\n| **Losers Bracket** | `L{round}-M{match}` | Losers (one-loss) bracket round and match (e.g. `L1-M1`, `L4-M2`). |\n| **Losers Finals** | `LF` | Concluding match of the Losers bracket. |\n| **Grand Finals** | `GF-1` | Championship match between Winners champion and Losers champion. |\n| **Grand Finals Reset** | `GF-RESET` | Sudden-death match triggered if the Losers champion beats the Winners champion in `GF-1`. |\n| **Competitors** | `P1` / `P2` | Top competitor (`P1`) / Bottom competitor (`P2`). |\n| **Ratings** | `FR` / `SL` | FargoRate numerical rating (`FR 720`) / APA Skill Level (`SL 6`). |\n| **Table Indicators** | `tbl-{N}` / `Table ?` | Assigned venue table ID / Green pill indicating a match is ready for table allocation. |\n| **Device Routes** | `#display` / `#player` | Overhead Bar TV signage kiosk / Mobile read-only player phone portal. |\n\n*For complete details, see docs/vault/07 - UX & Language/Abbreviations & Nomenclature.md.*\n\n---\n\n## 🚀 Quickstart\n\n```bash\n# Install dependencies\nnpm install\n\n# Start local dev server\nnpm run dev\n\n# Type check\nnpm run build\n```\n\n---\n\n## 🎯 Roadmap & Key Features\n\n- [x] **Decoupled Tournament Engine**: Pure TypeScript match nodes and immutable DAG elimination math.\n- [x] **Table Allocation Scheduler**: Queue matches to physical tables based on match status and table availability.\n- [x] **Bar TV / Display Mode**: Full-screen 1080p/4K signage view with live match ticker and on-deck queues.\n- [x] **Billiards Handicap Matrix**: FargoRate & APA skill-tier conversions with flat race options.\n- [x] **Tournament Financial & Payout Ledger**: Gross/Net prize purse, green fee deductions, bill rounding ($1, $5, $10), and late-night chop agreements.\n- [x] **Calcutta Auction Tracker**: Live auctioneer bidding block, 50% player buy-back equity rule, and bracket placement payouts.\n- [x] **Continuous Ambient Pocket Haptics**: Persistent repeating vibration alarm (2.2s loop) with mandatory player confirmation modal (`[ I'M ON MY WAY (CONFIRM) ]`) and 60s safety ceiling.\n- [ ] **Export Engine**: 1-click printable PDF score sheets and bracket backups.\n\n## 🚀 Deploying to Netlify\n\n`netlify.toml` and `.nvmrc` are already configured (build: `npm run build`, publish: `dist`, Node 22).\n\n1. In Netlify: **Add new site → Import from Git → GitHub → `St0lenThunda/TableRun`**.\n2. Leave the detected settings (build `npm run build`, publish `dist`) and deploy.\n3. Open the site URL on a phone and choose **Add to Home Screen** to install the PWA.\n\n> [!NOTE]\n> Cross-device live sync currently uses a dev-server relay (`/api/sync/*` in `vite.config.ts`), which does not exist on static hosting.\n> On Netlify the app works fully (offline-first, same-browser tab sync), but phones will not receive the director's live scores until a hosted relay is added."
+    },
+    {
+      "id": "lattice",
+      "title": "Lattice",
+      "tagline": "See the table like a system, not a guess.",
+      "category": "Games & Sports",
+      "badge": "Vue 3 · Vite · Tailwind CSS",
+      "featured": false,
+      "status": "Active",
+      "version": "v0.3.0",
+      "accentColor": "#10b981",
+      "glowColor": "rgba(16, 185, 129, 0.35)",
+      "techStack": [
+        "Vue 3",
+        "Vite",
+        "Tailwind CSS",
+        "Pinia",
+        "Dexie.js",
+        "TypeScript",
+        "Vitest",
+        "Playwright"
+      ],
+      "tags": [
+        "vue-3",
+        "vite",
+        "tailwind-css",
+        "pinia",
+        "dexie-js",
+        "typescript",
+        "vitest",
+        "playwright",
+        "astp-provenance"
+      ],
+      "metrics": [
+        {
+          "label": "Version",
+          "value": "v0.3.0"
+        },
+        {
+          "label": "Last commit",
+          "value": "2026-10-04"
+        },
+        {
+          "label": "Commits",
+          "value": "4"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Image Capture & Gallery",
+          "description": "Works with live camera feeds, mobile photo library uploads, and bundled test table configurations."
+        },
+        {
+          "title": "Perspective Homography Calibration",
+          "description": "4-corner pocket alignment with Direct Linear Transformation (DLT) and automatic pocket estimation for cropped angles."
+        },
+        {
+          "title": "Tactile Long-Press Ball Tagging",
+          "description": "Deliberate ~450ms hold-to-tag with a real-time radial charging reticle, 10px motion jitter cancellation, and haptic…"
+        }
+      ],
+      "links": {
+        "github": "https://github.com/St0lenThunda/Lattice"
+      },
+      "readmeMarkdown": "# Lattice\n\n> See the table like a system, not a guess.\n\n**Version**: `0.3.0`  \n**Stack**: Vue 3, TypeScript, Pinia, Dexie, Vite\n\n---\n\n## Overview\n\nLattice is a system-first pool training instrument focused on precision, speed, and diamond system mastery. It combines interactive 2D table drills with **Lattice Lens**, a camera-based table scanner that provides real-time perspective calibration, ball identification, and physics-verified runout and bank shot recommendations.\n\n---\n\n## Core Modules\n\n### 1. Lattice Lens (Vision Shot Advisor)\n- **Image Capture & Gallery**: Works with live camera feeds, mobile photo library uploads, and bundled test table configurations.\n- **Perspective Homography Calibration**: 4-corner pocket alignment with Direct Linear Transformation (DLT) and automatic pocket estimation for cropped angles.\n- **Tactile Long-Press Ball Tagging**: Deliberate ~450ms hold-to-tag with a real-time radial charging reticle, 10px motion jitter cancellation, and haptic feedback.\n- **Mobile Zoom & Pan Engine**: 1.0x–4.0x pinch-to-zoom and 2.2x double-tap magnification for sub-pixel precision.\n- **Ball Identification Modal**: 1-tap dialog with contextual chips for ball classification (Cue, Solids, Stripes, 8-Ball) without virtual keyboard intrusion.\n- **Physics-Verified Shot Recommender**:\n  - Clamped allowable cut angles ($\\le 75^\\circ$) with obstruction filtering.\n  - Cushion bank shot solver (top, bottom, left, right rails).\n  - Tactical Cue Tip English HUD (spin offset, shot speed, tangent line rollout).\n- **Interactive In-App Walkthrough**: 5-step visual tutorial gallery accessible at any stage.\n\n### 2. Diamond Engine & Table Drills *(In Development)*\n- Coordinate geometry for 100×50 normalized pool tables.\n- Rail mirror reflections for 1-rail, 2-rail, and 3-rail systems (Corner-5).\n- Interactive drills with score tracking.\n\n---\n\n## Development & Testing\n\n```bash\n# Run local dev server\nnpm run dev\n\n# Run unit test suite (Vitest)\nnpm test\n\n# Run type check (Vue-TSC)\nnpx vue-tsc --noEmit\n\n# Build production bundle\nnpm run build\n```"
+    }
+  ]
+}

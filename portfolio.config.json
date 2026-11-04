@@ -1,0 +1,17 @@
+{
+  "$comment": "Optional tweaks for the auto-ingest. Keys are folder names inside the Development directory. Everything not listed here is detected automatically.",
+  "exclude": [],
+  "overrides": {
+    "FahCues": { "accentColor": "#ff0055", "category": "Web Applications" },
+    "TableRun": { "accentColor": "#06b6d4", "category": "Web Applications" },
+    "Knightfall": { "accentColor": "#a855f7", "category": "Web Applications" },
+    "spectral-suite": { "accentColor": "#ec4899", "category": "Audio & DSP" },
+    "Lattice": { "accentColor": "#10b981", "category": "Games & Sports" },
+    "rocksmith-forge": { "accentColor": "#f59e0b", "category": "Desktop & Tools" },
+    "OmniLearn": { "accentColor": "#3b82f6", "category": "Learning" },
+    "DiamondMind": { "accentColor": "#14b8a6", "category": "Games & Sports" },
+    "Quasar": { "accentColor": "#8b5cf6", "category": "Desktop & Tools" },
+    "IOS Training": { "accentColor": "#38bdf8", "title": "iOS Training Lab", "category": "Mobile & AI" }
+  }
+}
+
