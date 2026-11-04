@@ -1,7 +1,7 @@
 # Project Status: Stolen Thunda Portfolio
 
 **Genesis Date:** 2026-11-03  
-**Current Phase:** Phase 1 — Obsidian.md Interactive Graph View & Bento Dual Mode  
+**Current Phase:** Phase 2 — Operational Interface (shared state, deep links, tested engines)  
 **Brand Mandate:** ⚡ **ASTP - Another Stolen Thunda Product**  
 **Target URL:** [https://st0lenthunda.github.io/portfolio/](https://st0lenthunda.github.io/portfolio/)  
 **GitHub Repository:** [St0lenThunda/portfolio](https://github.com/St0lenThunda/portfolio)
@@ -24,3 +24,13 @@
 - [x] Dual View Switcher: Instant toggle between Obsidian Graph View and Bento Studio Grid
 - [x] Automated GitHub Actions CI/CD Deployment Workflow (`.github/workflows/deploy.yml`)
 - [x] 100% Type-Safe Build (`astro check` & `tsc --noEmit` passing with 0 errors)
+
+## ⚙️ Operational Interface (Phase 2)
+- [x] Shared state store (`src/state/portfolioStore.ts`) mirrors `view`, `category`, `project` to the URL: deep links + Back/Forward work
+- [x] Category chips now filter **both** the graph and the bento grid (with an empty-state + reset)
+- [x] Editable, persisted Obsidian **Groups** (`category:`, `type:` or text queries; localStorage)
+- [x] Collapsible settings sections, live slider values, working Reset filters, `/` to search
+- [x] Click project/doc node → dossier; click tag/satellite → focus its connections (chip to clear)
+- [x] Pointer-event graph: mouse, touch drag/pan, pinch-zoom, +/− buttons, HiDPI canvas, pauses when hidden
+- [x] Dossier renders real Markdown (escaped, safe), tabs, copy link, focus management, `inert` when closed
+- [x] Pure engines (`src/engine/*`) with 17 Vitest tests (`npm test`)

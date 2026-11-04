@@ -1,8 +1,8 @@
 ---
 /**
  * @page index.astro
- * @description Main portfolio experience combining the Obsidian.md Force-Directed Graph View
- * with the 3D Tilt Bento Studio Grid and live markdown documentation dossiers.
+ * @description Portfolio page: view switcher (Obsidian graph / Bento grid), both driven by
+ * the shared store so `?view=` and `?category=` deep links work.
  */
 import Layout from '../layouts/Layout.astro';
 import HeroHeader from '../components/HeroHeader.astro';
@@ -11,108 +11,92 @@ import ObsidianGraphView from '../components/ObsidianGraphView.astro';
 import ASTPFooter from '../components/ASTPFooter.astro';
 import { PROJECTS } from '../data/projects';
 
-// Extract unique categories
 const categories = Array.from(new Set(PROJECTS.map((p) => p.category)));
 const totalProjects = PROJECTS.length;
 ---
 
 <Layout>
-  <!-- Hero Section & Global ASTP Provenance -->
   <HeroHeader categories={categories} totalProjects={totalProjects} />
 
-  <!-- Obsidian View Mode Switcher -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 w-full">
     <div class="flex flex-wrap items-center justify-between gap-4 p-2 glass-panel rounded-2xl border border-white/10">
-      <div class="flex items-center gap-1.5">
-        <button
-          id="btn-view-graph"
-          type="button"
-          class="view-toggle-btn active min-h-[44px] px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30"
-        >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-          <span>Obsidian Graph View</span>
-        </button>
-
-        <button
-          id="btn-view-bento"
-          type="button"
-          class="view-toggle-btn min-h-[44px] px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-all duration-200 text-slate-300 hover:text-white hover:bg-white/5 active:scale-95"
-        >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-          </svg>
-          <span>Bento Studio Grid</span>
-        </button>
+      <div class="flex items-center gap-1.5" role="group" aria-label="Choose view">
+        <button id="btn-view-graph" type="button" data-view="graph" class="view-toggle-btn" aria-pressed="true">⚡ <span>Obsidian Graph View</span></button>
+        <button id="btn-view-bento" type="button" data-view="bento" class="view-toggle-btn" aria-pressed="false">▦ <span>Bento Studio Grid</span></button>
       </div>
-
-      <div class="hidden md:flex items-center gap-3 text-xs font-mono text-slate-400 pr-2">
-        <span>💡 Click any node to open its full documentation</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-        <span class="text-cyan-300 font-bold">Inspired by Obsidian.md</span>
-      </div>
+      <div id="view-hint" class="hidden md:flex items-center gap-3 text-xs font-mono text-slate-400 pr-2"></div>
     </div>
   </section>
 
-  <!-- Section A: Obsidian Force-Directed Graph View (Active By Default) -->
   <main id="section-graph-view" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
     <ObsidianGraphView />
   </main>
 
-  <!-- Section B: Bento Studio Grid View (Toggleable) -->
-  <section id="section-bento-view" class="hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
-    <div
-      id="bento-grid"
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-    >
-      {PROJECTS.map((project) => (
-        <BentoCard project={project} />
-      ))}
+  <section id="section-bento-view" class="hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full" aria-label="Project grid">
+    <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {PROJECTS.map((project) => <BentoCard project={project} />)}
+    </div>
+    <div id="bento-empty" class="hidden glass-panel rounded-3xl p-10 text-center text-slate-300 mt-6">
+      <p class="text-lg font-semibold text-white">No systems in this category yet</p>
+      <p class="text-sm text-slate-400 mt-1">Pick another category above, or show everything.</p>
+      <button id="bento-empty-reset" type="button" class="mt-4 min-h-[44px] px-5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm cursor-pointer active:scale-95">Show all systems</button>
     </div>
   </section>
 
-  <!-- ASTP Global Attribution & Provenance Footer -->
   <ASTPFooter />
 </Layout>
 
 <script>
   import { gsap } from 'gsap';
+  import { setState, subscribe } from '../state/portfolioStore';
+  import type { ViewMode } from '../engine/urlState';
 
-  const btnGraph = document.getElementById('btn-view-graph');
-  const btnBento = document.getElementById('btn-view-bento');
-  const sectionGraph = document.getElementById('section-graph-view');
-  const sectionBento = document.getElementById('section-bento-view');
+  const graphSection = document.getElementById('section-graph-view');
+  const bentoSection = document.getElementById('section-bento-view');
+  const emptyState = document.getElementById('bento-empty');
+  const hint = document.getElementById('view-hint');
+  const viewButtons = document.querySelectorAll<HTMLButtonElement>('.view-toggle-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.bento-project-card');
 
-  /**
-   * Switches views between Obsidian Graph View and Bento Studio Grid.
-   */
-  btnGraph?.addEventListener('click', () => {
-    btnGraph.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
-    btnGraph.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+  const HINTS: Record<ViewMode, string> = {
+    graph: '💡 Click a project node for docs · click a tag to focus it · press / to search',
+    bento: '💡 Tilt cards with your cursor · “Inspect Dossier” opens the docs',
+  };
 
-    btnBento?.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
-    btnBento?.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
-
-    sectionGraph?.classList.remove('hidden');
-    sectionBento?.classList.add('hidden');
+  viewButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setState({ view: btn.dataset.view === 'bento' ? 'bento' : 'graph' }));
   });
+  document.getElementById('bento-empty-reset')?.addEventListener('click', () => setState({ category: 'All' }));
 
-  btnBento?.addEventListener('click', () => {
-    btnBento.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
-    btnBento.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+  let lastView: ViewMode | null = null;
+  let lastCategory: string | null = null;
 
-    btnGraph?.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-md', 'shadow-cyan-500/30');
-    btnGraph?.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+  subscribe((state) => {
+    viewButtons.forEach((btn) => {
+      const active = btn.dataset.view === state.view;
+      btn.dataset.active = String(active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    graphSection?.classList.toggle('hidden', state.view !== 'graph');
+    bentoSection?.classList.toggle('hidden', state.view !== 'bento');
+    if (hint) hint.textContent = HINTS[state.view];
 
-    sectionBento?.classList.remove('hidden');
-    sectionGraph?.classList.add('hidden');
+    // Category filter for the grid (the graph filters itself).
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = state.category === 'All' || card.dataset.category === state.category;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    emptyState?.classList.toggle('hidden', shown > 0);
 
-    // Stagger animation for bento cards when revealed
-    gsap.fromTo(
-      '.bento-project-card',
-      { y: 30, opacity: 0, scale: 0.97 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', stagger: 0.07 }
-    );
+    // Animate only when something actually changed, and honour reduced-motion preferences.
+    const changed = state.view !== lastView || state.category !== lastCategory;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (changed && state.view === 'bento' && !reduce) {
+      gsap.fromTo('.bento-project-card:not([hidden])', { y: 30, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', stagger: 0.07 });
+    }
+    lastView = state.view;
+    lastCategory = state.category;
   });
 </script>

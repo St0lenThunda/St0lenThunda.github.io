@@ -1,350 +1,191 @@
 ---
 /**
  * @component DossierModal
- * @description Slide-in glassmorphism documentation dossier drawer.
- * Displays deep-dive architecture specs, live metrics, and formatted README markdown
- * for each ingested project.
+ * @description Slide-in documentation drawer. It is purely a *view* of the shared store:
+ * when `state.project` is set the drawer opens on that project, when it is null it closes.
+ * That means deep links (?project=lattice), the Back button and every opener just work.
  */
-import { PROJECTS } from '../data/projects';
 ---
 
-<div
-  id="dossier-modal"
-  class="fixed inset-0 z-50 flex items-center justify-end pointer-events-none opacity-0 transition-opacity duration-300"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="dossier-title"
->
-  <!-- Frosted glass backdrop overlay -->
-  <div
-    id="dossier-backdrop"
-    class="absolute inset-0 bg-black/70 backdrop-blur-md pointer-events-auto cursor-pointer"
-  ></div>
+<div id="dossier-modal" class="fixed inset-0 z-50 flex items-center justify-end pointer-events-none opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="dossier-title" inert>
+  <div id="dossier-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-md pointer-events-auto cursor-pointer"></div>
 
-  <!-- Slide-out drawer panel -->
-  <div
-    id="dossier-panel"
-    class="relative z-10 w-full max-w-2xl h-full bg-[#0a0e17]/95 border-l border-white/10 shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300 ease-out overflow-hidden"
-  >
-    <!-- Drawer Header -->
+  <div id="dossier-panel" class="relative z-10 w-full max-w-2xl h-full bg-[#0a0e17]/95 border-l border-white/10 shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300 ease-out overflow-hidden">
     <div class="p-6 border-b border-white/10 flex items-center justify-between gap-4 bg-black/40">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <span id="dossier-category" class="text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 text-cyan-300 font-mono">
-            Category
-          </span>
-          <span id="dossier-version" class="text-xs font-mono px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-slate-300">
-            v1.0.0
-          </span>
+      <div class="space-y-1 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="dossier-category" class="text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 text-cyan-300 font-mono"></span>
+          <span id="dossier-version" class="text-xs font-mono px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-slate-300"></span>
+          <span id="dossier-status" class="text-xs font-mono text-slate-400"></span>
         </div>
-        <h2 id="dossier-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Project Name
-        </h2>
-        <p id="dossier-tagline" class="text-sm text-slate-300 font-medium">
-          Project Tagline
-        </p>
+        <h2 id="dossier-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"></h2>
+        <p id="dossier-tagline" class="text-sm text-slate-300 font-medium"></p>
       </div>
-
-      <!-- Close Button (44px Minimum Hit Target) -->
-      <button
-        id="close-dossier-btn"
-        type="button"
-        class="min-h-[44px] min-w-[44px] rounded-full glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all cursor-pointer active:scale-95"
-        aria-label="Close Dossier"
-      >
+      <button id="close-dossier-btn" type="button" class="min-h-[44px] min-w-[44px] shrink-0 rounded-full glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all cursor-pointer active:scale-95" aria-label="Close dossier">
         <span class="text-2xl leading-none">&times;</span>
       </button>
     </div>
 
-    <!-- Tabbed Navigation -->
-    <div class="flex items-center gap-2 px-6 pt-3 border-b border-white/5 bg-black/20">
-      <button
-        id="tab-overview"
-        type="button"
-        class="dossier-tab active min-h-[44px] px-4 text-xs sm:text-sm font-semibold border-b-2 border-cyan-400 text-cyan-300 transition-colors cursor-pointer"
-      >
-        Architecture & Specs
-      </button>
-      <button
-        id="tab-readme"
-        type="button"
-        class="dossier-tab min-h-[44px] px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
-      >
-        Project Documentation (README)
-      </button>
+    <div class="flex items-center gap-2 px-6 pt-3 border-b border-white/5 bg-black/20" role="tablist">
+      <button id="tab-overview" type="button" role="tab" class="dossier-tab" data-tab="overview">Architecture &amp; Specs</button>
+      <button id="tab-readme" type="button" role="tab" class="dossier-tab" data-tab="readme">Documentation</button>
     </div>
 
-    <!-- Drawer Content Scroll Area -->
-    <div class="flex-1 overflow-y-auto p-6 space-y-6">
-      <!-- Section 1: Architecture & Specs -->
-      <div id="content-overview" class="space-y-6">
-        <!-- Live Metrics Grid -->
+    <div class="flex-1 overflow-y-auto p-6">
+      <div id="content-overview" class="space-y-6" role="tabpanel">
         <div>
-          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Live System Metrics</h3>
-          <div id="dossier-metrics" class="grid grid-cols-3 gap-3"></div>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">System metrics</h3>
+          <div id="dossier-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </div>
-
-        <!-- Highlights Breakdown -->
         <div>
-          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Core Architectural Highlights</h3>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Architectural highlights</h3>
           <div id="dossier-highlights" class="space-y-3"></div>
         </div>
-
-        <!-- Tech Stack Registry -->
         <div>
-          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies & Tooling</h3>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies &amp; tooling</h3>
           <div id="dossier-techstack" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
-      <!-- Section 2: Formatted Markdown README -->
-      <div id="content-readme" class="hidden space-y-4">
+      <div id="content-readme" class="hidden space-y-4" role="tabpanel">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">Ingested Repository Documentation</h3>
-          <button
-            id="copy-markdown-btn"
-            type="button"
-            class="min-h-[44px] px-3 py-1.5 rounded-lg glass-panel text-xs font-mono text-cyan-300 hover:border-cyan-400/50 transition-colors cursor-pointer active:scale-95 flex items-center gap-1.5"
-          >
-            📋 Copy Markdown
-          </button>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">Ingested documentation</h3>
+          <button id="copy-markdown-btn" type="button" class="min-h-[44px] px-3 rounded-lg glass-panel text-xs font-mono text-cyan-300 hover:border-cyan-400/50 transition-colors cursor-pointer active:scale-95">📋 Copy Markdown</button>
         </div>
-        <div
-          id="dossier-markdown"
-          class="prose prose-invert prose-cyan max-w-none text-slate-300 text-sm leading-relaxed p-4 rounded-2xl bg-black/40 border border-white/5 font-sans whitespace-pre-wrap"
-        ></div>
+        <div id="dossier-markdown" class="md-body p-4 rounded-2xl bg-black/40 border border-white/5"></div>
       </div>
     </div>
 
-    <!-- Drawer Action Footer (44px Minimum Touch Target Compliant) -->
     <div class="p-4 sm:p-6 border-t border-white/10 bg-black/50 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <a
-          id="dossier-live-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="min-h-[44px] px-4 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all hover:bg-cyan-400 active:scale-95 shadow-md shadow-cyan-500/20"
-        >
-          <span>Open Live Site</span>
-          <span>↗</span>
-        </a>
-        <a
-          id="dossier-github-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="min-h-[44px] px-4 py-2.5 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-white/30 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95"
-        >
-          <span>GitHub Repo</span>
-          <span>↗</span>
-        </a>
+      <div class="flex items-center gap-2 flex-wrap">
+        <a id="dossier-live-link" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs sm:text-sm items-center gap-2 transition-all hover:bg-cyan-400 active:scale-95 shadow-md shadow-cyan-500/20">Open live site ↗</a>
+        <a id="dossier-github-link" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-white/30 font-semibold text-xs sm:text-sm items-center gap-2 transition-all active:scale-95">GitHub repo ↗</a>
+        <button id="dossier-share-btn" type="button" class="min-h-[44px] px-4 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-white/30 font-semibold text-xs sm:text-sm cursor-pointer active:scale-95">🔗 Copy link</button>
       </div>
-
-      <div class="text-[11px] font-mono text-slate-500">
-        ⚡ ASTP Provenance Verified
-      </div>
+      <div class="text-[11px] font-mono text-slate-500">⚡ ASTP Provenance Verified</div>
     </div>
   </div>
 </div>
 
-<!-- Embedded JSON dataset for client-side instant access -->
-<script define:vars={{ projects: PROJECTS }}>
-  window.__PORTFOLIO_PROJECTS__ = projects;
-</script>
-
 <script>
   import confetti from 'canvas-confetti';
+  import { PROJECTS, type ProjectItem } from '../data/projects';
+  import { escapeHtml, renderMarkdown } from '../engine/markdown';
+  import { setState, subscribe } from '../state/portfolioStore';
 
-  const modal = document.getElementById('dossier-modal');
-  const panel = document.getElementById('dossier-panel');
-  const backdrop = document.getElementById('dossier-backdrop');
-  const closeBtn = document.getElementById('close-dossier-btn');
-
-  // Tabs & Views
-  const tabOverview = document.getElementById('tab-overview');
-  const tabReadme = document.getElementById('tab-readme');
-  const contentOverview = document.getElementById('content-overview');
-  const contentReadme = document.getElementById('content-readme');
-  const copyBtn = document.getElementById('copy-markdown-btn');
-
-  let currentProject: any = null;
-
-  /**
-   * Switches between Overview and README tabs.
-   */
-  tabOverview?.addEventListener('click', () => {
-    tabOverview.classList.add('border-cyan-400', 'text-cyan-300');
-    tabOverview.classList.remove('border-transparent', 'text-slate-400');
-    tabReadme?.classList.remove('border-cyan-400', 'text-cyan-300');
-    tabReadme?.classList.add('border-transparent', 'text-slate-400');
-
-    contentOverview?.classList.remove('hidden');
-    contentReadme?.classList.add('hidden');
-  });
-
-  tabReadme?.addEventListener('click', () => {
-    tabReadme.classList.add('border-cyan-400', 'text-cyan-300');
-    tabReadme.classList.remove('border-transparent', 'text-slate-400');
-    tabOverview?.classList.remove('border-cyan-400', 'text-cyan-300');
-    tabOverview?.classList.add('border-transparent', 'text-slate-400');
-
-    contentReadme?.classList.remove('hidden');
-    contentOverview?.classList.add('hidden');
-  });
-
-  /**
-   * Opens the dossier modal populated with the target project's data.
-   */
-  function openDossier(projectId: string): void {
-    const projects = (window as any).__PORTFOLIO_PROJECTS__ || [];
-    currentProject = projects.find((p: any) => p.id === projectId);
-    if (!currentProject) return;
-
-    // Trigger celebratory particle blast for flagship items
-    if (currentProject.featured) {
-      confetti({
-        particleCount: 40,
-        spread: 60,
-        origin: { x: 0.8, y: 0.5 },
-        colors: [currentProject.accentColor, '#06b6d4', '#ffffff'],
-      });
-    }
-
-    // Populate header
-    const titleEl = document.getElementById('dossier-title');
-    const taglineEl = document.getElementById('dossier-tagline');
-    const catEl = document.getElementById('dossier-category');
-    const verEl = document.getElementById('dossier-version');
-
-    if (titleEl) titleEl.textContent = currentProject.title;
-    if (taglineEl) taglineEl.textContent = currentProject.tagline;
-    if (catEl) catEl.textContent = currentProject.category;
-    if (verEl) verEl.textContent = currentProject.version;
-
-    // Populate metrics
-    const metricsEl = document.getElementById('dossier-metrics');
-    if (metricsEl) {
-      metricsEl.innerHTML = currentProject.metrics
-        .map(
-          (m: any) => `
-          <div class="glass-panel p-3 rounded-xl text-center border border-white/5">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">${m.label}</div>
-            <div class="text-xs sm:text-sm font-bold font-mono text-cyan-300 mt-0.5">${m.value}</div>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    // Populate highlights
-    const highlightsEl = document.getElementById('dossier-highlights');
-    if (highlightsEl) {
-      highlightsEl.innerHTML = currentProject.highlights
-        .map(
-          (h: any) => `
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1">
-            <div class="text-sm font-bold text-white flex items-center gap-1.5">
-              <span class="text-cyan-400 leading-none">▹</span>
-              ${h.title}
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${h.description}</p>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    // Populate tech stack
-    const techEl = document.getElementById('dossier-techstack');
-    if (techEl) {
-      techEl.innerHTML = currentProject.techStack
-        .map(
-          (t: string) => `
-          <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-300 border border-white/10">
-            ${t}
-          </span>
-        `
-        )
-        .join('');
-    }
-
-    // Populate markdown
-    const mdEl = document.getElementById('dossier-markdown');
-    if (mdEl) {
-      mdEl.textContent = currentProject.readmeMarkdown;
-    }
-
-    // Configure external links
-    const liveLink = document.getElementById('dossier-live-link') as HTMLAnchorElement | null;
-    const githubLink = document.getElementById('dossier-github-link') as HTMLAnchorElement | null;
-
-    if (liveLink) {
-      if (currentProject.links?.live) {
-        liveLink.href = currentProject.links.live;
-        liveLink.style.display = 'inline-flex';
-      } else {
-        liveLink.style.display = 'none';
-      }
-    }
-
-    if (githubLink) {
-      if (currentProject.links?.github) {
-        githubLink.href = currentProject.links.github;
-        githubLink.style.display = 'inline-flex';
-      } else {
-        githubLink.style.display = 'none';
-      }
-    }
-
-    // Reset to overview tab
-    tabOverview?.click();
-
-    // Show modal & trigger slide-in
-    if (modal && panel) {
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      panel.classList.remove('translate-x-full');
-      document.body.style.overflow = 'hidden';
-    }
+  function el<T extends HTMLElement>(id: string): T {
+    const found = document.getElementById(id);
+    if (!found) throw new Error(`Missing element #${id}`);
+    return found as T;
   }
 
-  /**
-   * Closes the dossier modal.
-   */
-  function closeDossier(): void {
-    if (modal && panel) {
-      panel.classList.add('translate-x-full');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = '';
-    }
-  }
+  const modal = el('dossier-modal');
+  const panel = el('dossier-panel');
+  const closeBtn = el<HTMLButtonElement>('close-dossier-btn');
+  const copyBtn = el<HTMLButtonElement>('copy-markdown-btn');
+  const shareBtn = el<HTMLButtonElement>('dossier-share-btn');
 
-  // Bind close triggers
-  backdrop?.addEventListener('click', closeDossier);
-  closeBtn?.addEventListener('click', closeDossier);
+  let current: ProjectItem | null = null;
+  let lastFocus: HTMLElement | null = null;
+  let firstRun = true;
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDossier();
-  });
-
-  // Handle markdown clipboard copy
-  copyBtn?.addEventListener('click', () => {
-    if (!currentProject?.readmeMarkdown) return;
-    navigator.clipboard.writeText(currentProject.readmeMarkdown).then(() => {
-      copyBtn.textContent = '✅ Copied!';
-      setTimeout(() => {
-        copyBtn.textContent = '📋 Copy Markdown';
-      }, 2000);
+  function selectTab(tab: 'overview' | 'readme'): void {
+    document.querySelectorAll<HTMLButtonElement>('.dossier-tab').forEach((btn) => {
+      const active = btn.dataset.tab === tab;
+      btn.dataset.active = String(active);
+      btn.setAttribute('aria-selected', String(active));
     });
+    el('content-overview').classList.toggle('hidden', tab !== 'overview');
+    el('content-readme').classList.toggle('hidden', tab !== 'readme');
+  }
+  document.querySelectorAll<HTMLButtonElement>('.dossier-tab').forEach((btn) => {
+    btn.addEventListener('click', () => selectTab(btn.dataset.tab === 'readme' ? 'readme' : 'overview'));
   });
 
-  // Attach event delegation for all "Inspect Dossier & Docs" buttons
-  document.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement).closest('.open-dossier-btn');
-    if (target) {
-      const projectId = target.getAttribute('data-project-id');
-      if (projectId) openDossier(projectId);
+  function setLink(id: string, href?: string): void {
+    const link = el<HTMLAnchorElement>(id);
+    link.hidden = !href;
+    link.classList.toggle('inline-flex', Boolean(href));
+    if (href) link.href = href;
+  }
+
+  function fill(p: ProjectItem): void {
+    el('dossier-title').textContent = p.title;
+    el('dossier-tagline').textContent = p.tagline;
+    el('dossier-category').textContent = p.category;
+    el('dossier-version').textContent = p.version;
+    el('dossier-status').textContent = p.status;
+    // Registry content is ours, but we still escape it: defence in depth costs nothing.
+    el('dossier-metrics').innerHTML = p.metrics
+      .map((m) => `<div class="glass-panel p-3 rounded-xl text-center border border-white/5"><div class="text-[10px] uppercase tracking-wider text-slate-400">${escapeHtml(m.label)}</div><div class="text-xs sm:text-sm font-bold font-mono text-cyan-300 mt-0.5">${escapeHtml(m.value)}</div></div>`)
+      .join('');
+    el('dossier-highlights').innerHTML = p.highlights
+      .map((h) => `<div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1"><div class="text-sm font-bold text-white">▹ ${escapeHtml(h.title)}</div><p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(h.description)}</p></div>`)
+      .join('');
+    el('dossier-techstack').innerHTML = p.techStack
+      .map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-300 border border-white/10">${escapeHtml(t)}</span>`)
+      .join('');
+    el('dossier-markdown').innerHTML = renderMarkdown(p.readmeMarkdown);
+    setLink('dossier-live-link', p.links.live);
+    setLink('dossier-github-link', p.links.github);
+    selectTab('overview');
+    el('content-overview').parentElement?.scrollTo({ top: 0 });
+  }
+
+  function show(p: ProjectItem): void {
+    const changed = current?.id !== p.id;
+    if (changed && !firstRun && p.featured) {
+      confetti({ particleCount: 40, spread: 60, origin: { x: 0.8, y: 0.5 }, colors: [p.accentColor, '#06b6d4', '#ffffff'] });
     }
-  });
-</script>
+    if (!current) lastFocus = document.activeElement as HTMLElement | null;
+    current = p;
+    fill(p);
+    modal.inert = false;
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    panel.classList.remove('translate-x-full');
+    document.body.style.overflow = 'hidden';
+    // Move focus into the dialog so keyboard and screen-reader users land inside it.
+    window.setTimeout(() => closeBtn.focus(), 50);
+  }
 
+  function hide(): void {
+    if (!current) return;
+    current = null;
+    panel.classList.add('translate-x-full');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.inert = true; // removes the hidden drawer from the tab order
+    document.body.style.overflow = '';
+    lastFocus?.focus();
+  }
+
+  // The drawer is a view of the store: project set → open, null → closed.
+  subscribe((state) => {
+    const project = PROJECTS.find((p) => p.id === state.project);
+    if (project) show(project);
+    else hide();
+    firstRun = false;
+  });
+
+  const close = (): void => setState({ project: null });
+  el('dossier-backdrop').addEventListener('click', close);
+  closeBtn.addEventListener('click', close);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  // Any element with .open-dossier-btn + data-project-id opens a dossier (Back button closes it).
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement).closest<HTMLElement>('.open-dossier-btn');
+    if (trigger?.dataset.projectId) setState({ project: trigger.dataset.projectId }, 'push');
+  });
+
+  async function copy(button: HTMLButtonElement, text: string, idle: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = '✅ Copied!';
+    } catch {
+      button.textContent = '⚠️ Copy blocked';
+    }
+    window.setTimeout(() => { button.textContent = idle; }, 2000);
+  }
+  copyBtn.addEventListener('click', () => { if (current) void copy(copyBtn, current.readmeMarkdown, '📋 Copy Markdown'); });
+  shareBtn.addEventListener('click', () => void copy(shareBtn, window.location.href, '🔗 Copy link'));
+</script>

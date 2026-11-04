@@ -65,21 +65,13 @@ const { categories, totalProjects } = Astro.props;
     </div>
 
     <!-- Category Filter Controls (44px min hit-target compliant) -->
-    <nav class="w-full max-w-4xl pt-4" aria-label="Project Category Filter">
+    <nav class="w-full max-w-4xl pt-4" aria-label="Project category filter">
       <div class="flex flex-wrap items-center justify-center gap-2 p-1.5 glass-panel rounded-2xl sm:rounded-full border border-white/10">
-        <button
-          type="button"
-          data-category="All"
-          class="category-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer bg-cyan-500 text-slate-950 font-semibold shadow-md shadow-cyan-500/30"
-        >
+        <button type="button" data-category="All" class="category-btn" aria-pressed="true">
           All Systems ({totalProjects})
         </button>
         {categories.map((cat) => (
-          <button
-            type="button"
-            data-category={cat}
-            class="category-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer text-slate-300 hover:text-white hover:bg-white/10 active:scale-95"
-          >
+          <button type="button" data-category={cat} class="category-btn" aria-pressed="false">
             {cat}
           </button>
         ))}
@@ -90,53 +82,26 @@ const { categories, totalProjects } = Astro.props;
 
 <script>
   import confetti from 'canvas-confetti';
+  import { setState, subscribe } from '../state/portfolioStore';
 
-  // Trigger celebration on clicking the provenance badge
-  const badge = document.getElementById('astp-hero-badge');
-  badge?.addEventListener('click', () => {
-    confetti({
-      particleCount: 60,
-      spread: 70,
-      origin: { y: 0.25 },
-      colors: ['#06b6d4', '#a855f7', '#ec4899', '#ffffff'],
-    });
+  // Clicking the provenance badge celebrates.
+  document.getElementById('astp-hero-badge')?.addEventListener('click', () => {
+    confetti({ particleCount: 60, spread: 70, origin: { y: 0.25 }, colors: ['#06b6d4', '#a855f7', '#ec4899', '#ffffff'] });
   });
 
-  // Handle category filtering with dynamic card hiding/showing
-  const categoryButtons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
-  const bentoCards = document.querySelectorAll<HTMLElement>('.bento-project-card');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
 
-  categoryButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      // Update button active state
-      categoryButtons.forEach((b) => {
-        b.classList.remove('bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/30');
-        b.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/10');
-      });
+  // Chips only *write* state; the graph and bento grid react to it.
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => setState({ category: btn.dataset.category ?? 'All' }));
+  });
 
-      btn.classList.add('bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/30');
-      btn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/10');
-
-      const selectedCategory = btn.getAttribute('data-category');
-
-      // Filter bento grid cards
-      bentoCards.forEach((card) => {
-        const cardCategory = card.getAttribute('data-category');
-        if (selectedCategory === 'All' || cardCategory === selectedCategory) {
-          card.style.display = 'flex';
-          card.style.opacity = '1';
-          card.style.transform = 'scale(1)';
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            if (btn.getAttribute('data-category') === selectedCategory) {
-              card.style.display = 'none';
-            }
-          }, 200);
-        }
-      });
+  // Reflect the shared category (including deep links and Back/Forward) in the chips.
+  subscribe((state) => {
+    buttons.forEach((btn) => {
+      const active = btn.dataset.category === state.category;
+      btn.dataset.active = String(active);
+      btn.setAttribute('aria-pressed', String(active));
     });
   });
 </script>
-

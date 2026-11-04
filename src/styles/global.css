@@ -84,3 +84,133 @@
 .animate-pulse-slow {
   animation: pulse-slow 8s infinite ease-in-out;
 }
+
+/* ---------- Operational UI states ---------- */
+
+/* Category chips and view switcher share one look; state lives in data-active. */
+.category-btn,
+.view-toggle-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.view-toggle-btn { border-radius: 0.75rem; font-weight: 600; padding: 0 1.25rem; }
+.category-btn:hover,
+.view-toggle-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.category-btn:active,
+.view-toggle-btn:active { transform: scale(0.97); }
+.category-btn:focus-visible,
+.view-toggle-btn:focus-visible,
+.graph-btn:focus-visible,
+.dossier-tab:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.category-btn[data-active="true"],
+.view-toggle-btn[data-active="true"] {
+  background: #06b6d4;
+  color: #020617;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+}
+/* Before JS runs, show "All"/"graph" as active so there is no unstyled flash. */
+.category-btn[data-category="All"]:not([data-active]),
+.view-toggle-btn[data-view="graph"]:not([data-active]) { background: #06b6d4; color: #020617; font-weight: 700; }
+
+/* Small square buttons in the graph chrome. */
+.graph-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.graph-btn:hover { color: #fff; border-color: rgba(34, 211, 238, 0.4); }
+.graph-btn:active { transform: scale(0.96); }
+
+/* Collapsible settings sections (native <details>, no JS). */
+.graph-section { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.graph-section:last-child { border-bottom: 0; }
+.graph-section > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.graph-section > summary::-webkit-details-marker { display: none; }
+.graph-section > summary::before { content: "▸"; color: #22d3ee; transition: transform 0.2s ease; }
+.graph-section[open] > summary::before { transform: rotate(90deg); }
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 0.375rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.toggle-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* Tooltip colour dot is driven by --dot, set from graphCanvas.ts. */
+#tooltip-title::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.375rem;
+  border-radius: 9999px;
+  background: var(--dot, #06b6d4);
+}
+
+/* Dossier tabs. */
+.dossier-tab {
+  min-height: 44px;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.dossier-tab:hover { color: #e2e8f0; }
+.dossier-tab[data-active="true"] { color: #67e8f9; border-color: #22d3ee; }
+
+/* Rendered README markdown (output of engine/markdown.ts). */
+.md-body { color: #cbd5e1; font-size: 0.875rem; line-height: 1.7; }
+.md-body h1 { font-size: 1.4rem; font-weight: 800; color: #fff; margin: 0 0 0.75rem; }
+.md-body h2, .md-body h3, .md-body h4 { font-weight: 700; color: #f1f5f9; margin: 1.25rem 0 0.5rem; }
+.md-body h2 { font-size: 1.15rem; }
+.md-body h3 { font-size: 1rem; }
+.md-body p { margin: 0 0 0.75rem; }
+.md-body ul, .md-body ol { margin: 0 0 0.75rem 1.25rem; }
+.md-body ul { list-style: disc; }
+.md-body ol { list-style: decimal; }
+.md-body li { margin: 0.25rem 0; }
+.md-body strong { color: #fff; }
+.md-body a { color: #22d3ee; text-decoration: underline; }
+.md-body code { font-family: ui-monospace, monospace; font-size: 0.8em; padding: 0.1rem 0.35rem; border-radius: 0.35rem; background: rgba(255, 255, 255, 0.08); color: #67e8f9; }
+.md-body blockquote { margin: 0 0 0.75rem; padding: 0.5rem 0.75rem; border-left: 3px solid #06b6d4; background: rgba(6, 182, 212, 0.08); border-radius: 0 0.5rem 0.5rem 0; color: #e2e8f0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow, .animate-ping { animation: none; }
+}
