@@ -3,8 +3,8 @@
 **Genesis Date:** 2026-11-03  
 **Current Phase:** Production Release v0.2.0 — Deployed to GitHub Pages  
 **Brand Mandate:** ⚡ **ASTP - Another Stolen Thunda Product**  
-**Live Destination URL:** [https://st0lenthunda.github.io/portfolio/](https://st0lenthunda.github.io/portfolio/)  
-**GitHub Repository:** [St0lenThunda/portfolio](https://github.com/St0lenThunda/portfolio)
+**Live Destination URL:** [https://st0lenthunda.github.io/](https://st0lenthunda.github.io/)  
+**GitHub Repository:** [St0lenThunda/St0lenThunda.github.io](https://github.com/St0lenThunda/St0lenThunda.github.io)
 
 ---
 
@@ -20,6 +20,6 @@
   - Automatically indexes any project folder under `/Users/thunda/Desktop/Development`.
   - Automatically derives graph nodes, doc satellites, and shared dependency tag hubs.
 - [x] **Production Deployment**:
-  - Repository created and pushed to `https://github.com/St0lenThunda/portfolio`.
+  - Repository hosted at `https://github.com/St0lenThunda/St0lenThunda.github.io`.
   - GitHub Actions automated build and deploy workflow verified.
-  - Serving live at `https://st0lenthunda.github.io/portfolio/` with HTTP 200.
+  - Serving live at `https://st0lenthunda.github.io/` with HTTP 200.

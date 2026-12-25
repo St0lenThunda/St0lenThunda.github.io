@@ -2,7 +2,7 @@
 
 ![ASTP — Another Stolen Thunda Product](https://img.shields.io/badge/ASTP-Another%20Stolen%20Thunda%20Product-06b6d4?style=for-the-badge&labelColor=090d16)
 
-[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-GitHub%20Pages-06b6d4?style=for-the-badge&logo=githubpages&logoColor=white)](https://st0lenthunda.github.io/portfolio/)
+[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-GitHub%20Pages-06b6d4?style=for-the-badge&logo=githubpages&logoColor=white)](https://st0lenthunda.github.io/)
 [![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![GSAP](https://img.shields.io/badge/GSAP-3.x-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/)
