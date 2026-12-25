@@ -27,10 +27,17 @@ export interface ProjectChild {
   url?: string;
 }
 
+export interface ProjectRelease {
+  version: string;
+  notes: string[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   tagline: string;
+  /** Verbose architectural summary extracted from README/STATUS. */
+  summary?: string;
   /** Free-form so new kinds of projects create new categories automatically. */
   category: string;
   badge: string;
@@ -44,6 +51,10 @@ export interface ProjectItem {
   tags: string[];
   metrics: ProjectMetric[];
   highlights: ProjectHighlight[];
+  /** Available npm/project scripts (e.g., dev, build, test). */
+  scripts?: string[];
+  /** Latest release notes parsed from CHANGELOG.md. */
+  latestRelease?: ProjectRelease;
   links: ProjectLinks;
   children?: ProjectChild[];
   readmeMarkdown: string;

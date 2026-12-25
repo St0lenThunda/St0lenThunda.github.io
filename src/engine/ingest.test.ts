@@ -9,6 +9,8 @@ import {
   cleanMarkdown,
   detectTech,
   extractHighlights,
+  extractLatestRelease,
+  extractSummary,
   extractTagline,
   firstSentence,
   inferCategory,
@@ -177,6 +179,42 @@ describe('buildProject and buildProjects orchestration', () => {
     expect(projects[0].title).toBe('Overridden Tool');
     expect(projects[0].accentColor).toBe('#ff0055');
     expect(projects[0].featured).toBe(true);
+  });
+
+  it('extractSummary, extractLatestRelease, and scripts enrich dossier verbosity', () => {
+    const readme = [
+      '# Verbose App',
+      'This application provides a real-time physics engine for interactive geometry exploration.',
+      'It compiles modules into deterministic WebAssembly workers for zero-latency rendering.',
+    ].join('\n\n');
+    const changelog = `
+# Changelog
+## [v2.1.0] - 2026-12-01
+- Added WebAssembly worker pipeline.
+- Improved frame pacing under load.
+## [v2.0.0] - 2026-10-01
+- Initial release.
+`;
+    const summary = extractSummary(readme);
+    expect(summary).toContain('real-time physics engine');
+    expect(summary).toContain('WebAssembly workers');
+
+    const release = extractLatestRelease(changelog);
+    expect(release?.version).toBe('v2.1.0');
+    expect(release?.notes).toEqual(['Added WebAssembly worker pipeline.', 'Improved frame pacing under load.']);
+
+    const project = buildProject({
+      dirName: 'verbose-app',
+      readme,
+      changelog,
+      entries: ['package.json'],
+      hasPagesWorkflow: false,
+      pkg: { scripts: { dev: 'vite', build: 'vite build', test: 'vitest run' } },
+      children: [],
+    });
+    expect(project.summary).toContain('real-time physics engine');
+    expect(project.scripts).toEqual(['dev', 'build', 'test']);
+    expect(project.latestRelease?.version).toBe('v2.1.0');
   });
 });
 

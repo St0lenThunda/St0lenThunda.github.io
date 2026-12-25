@@ -5,7 +5,7 @@
  * It never touches the disk, so every heuristic is unit tested (ingest.test.ts).
  * The disk-reading half lives in `scripts/ingest.ts`.
  */
-import type { ProjectChild, ProjectHighlight, ProjectItem } from '../data/projectTypes';
+import type { ProjectChild, ProjectHighlight, ProjectItem, ProjectRelease } from '../data/projectTypes';
 
 // ------------------------------------------------------------------- input types
 
@@ -14,6 +14,7 @@ export interface PackageInfo {
   version?: string;
   description?: string;
   homepage?: string;
+  scripts?: Record<string, string>;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
 }
@@ -39,10 +40,12 @@ export interface RawProject {
 export interface ProjectOverride {
   title?: string;
   tagline?: string;
+  summary?: string;
   category?: string;
   accentColor?: string;
   featured?: boolean;
   hidden?: boolean;
+  highlights?: ProjectHighlight[];
 }
 
 export interface IngestConfig {
@@ -121,15 +124,15 @@ const GENERIC_HEADING = /^(overview|installation|usage|license|getting started|t
 const JUNK_BOLD_TITLE = /^(version|build status|status|date|overall health|test coverage|current|last)\b/i;
 
 /** Pulls up to `max` "feature" highlights from `- **Label**: description` bullets, then headings. */
-export function extractHighlights(markdown: string, max = 3): ProjectHighlight[] {
+export function extractHighlights(markdown: string, max = 6): ProjectHighlight[] {
   const found: ProjectHighlight[] = [];
   const seen = new Set<string>();
   const add = (rawTitle: string, rawDesc: string): void => {
     const title = stripMarkdown(rawTitle).replace(/[:\-–—\s]+$/, '');
     const key = title.toLowerCase();
-    if (!title || title.length > 48 || seen.has(key) || JUNK_BOLD_TITLE.test(title) || found.length >= max) return;
+    if (!title || title.length > 56 || seen.has(key) || JUNK_BOLD_TITLE.test(title) || found.length >= max) return;
     seen.add(key);
-    found.push({ title, description: firstSentence(stripMarkdown(rawDesc), 120) });
+    found.push({ title, description: firstSentence(stripMarkdown(rawDesc), 240) });
   };
 
   const lines = markdown.split('\n');
@@ -148,6 +151,41 @@ export function extractHighlights(markdown: string, max = 3): ProjectHighlight[]
     }
   }
   return found;
+}
+
+/** Extracts a multi-sentence architectural summary from README prose. */
+export function extractSummary(readme: string | undefined, maxChars = 420): string | undefined {
+  if (!readme) return undefined;
+  const prose = readme
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length > 30 && !/^[#>\-*|![<`\d]/.test(l) && !JUNK_LINE.test(l) && !/project status|pinned/i.test(l))
+    .map((l) => stripMarkdown(l))
+    .filter((l) => l.length >= 20);
+  if (!prose.length) return undefined;
+  const joined = prose.slice(0, 3).join(' ');
+  return joined.length <= maxChars ? joined : `${joined.slice(0, maxChars - 1).trimEnd()}…`;
+}
+
+/** Extracts the latest version and up to 5 bullet notes from CHANGELOG.md. */
+export function extractLatestRelease(changelog: string | undefined): ProjectRelease | undefined {
+  if (!changelog) return undefined;
+  const lines = changelog.split('\n');
+  const headerIdx = lines.findIndex((l) => /^##\s+\[?v?\d+\.\d+\.\d+/.test(l.trim()));
+  if (headerIdx === -1) return undefined;
+  const versionMatch = /v?(\d+\.\d+\.\d+[\w.-]*)/.exec(lines[headerIdx]);
+  if (!versionMatch) return undefined;
+  const notes: string[] = [];
+  for (let i = headerIdx + 1; i < lines.length && notes.length < 5; i++) {
+    const line = lines[i].trim();
+    if (/^##\s+/.test(line)) break;
+    const bullet = /^[-*]\s+(.*)$/.exec(line);
+    if (bullet) {
+      const clean = stripMarkdown(bullet[1]);
+      if (clean) notes.push(clean);
+    }
+  }
+  return notes.length ? { version: `v${versionMatch[1]}`, notes } : undefined;
 }
 
 export interface StatusInfo {
@@ -347,13 +385,19 @@ export function buildProject(raw: RawProject, override: ProjectOverride = {}, no
     ? recencyLabel(raw.lastCommit, nowMs) === 'Scaffold' ? 'Collection' : recencyLabel(raw.lastCommit, nowMs)
     : status.phase ? truncate(status.phase, 80) : recencyLabel(raw.lastCommit, nowMs);
 
-  let highlights = extractHighlights(readme ?? '', 3);
-  if (highlights.length < 3) highlights = [...highlights, ...extractHighlights(raw.status ?? '', 3 - highlights.length)];
+  let highlights = override.highlights ?? extractHighlights(readme ?? '', 6);
+  if (!override.highlights && highlights.length < 6) {
+    highlights = [...highlights, ...extractHighlights(raw.status ?? '', 6 - highlights.length)];
+  }
   if (!highlights.length) {
     highlights = isCollection
-      ? raw.children.slice(0, 3).map((c) => ({ title: c.name, description: c.tech.join(' · ') || 'Sub-project' }))
+      ? raw.children.slice(0, 6).map((c) => ({ title: c.name, description: c.tech.join(' · ') || 'Sub-project' }))
       : [{ title: tech.length ? 'Tech stack' : 'Early-stage project', description: tech.length ? tech.join(', ') : 'No documentation found yet.' }];
   }
+
+  const summary = override.summary ?? extractSummary(readme);
+  const scripts = raw.pkg?.scripts ? Object.keys(raw.pkg.scripts).slice(0, 10) : undefined;
+  const latestRelease = extractLatestRelease(raw.changelog);
 
   const github = normalizeGithub(raw.remoteUrl);
   const accent = override.accentColor ?? pickAccent(raw.dirName);
@@ -372,6 +416,7 @@ export function buildProject(raw: RawProject, override: ProjectOverride = {}, no
     id: slugify(raw.dirName),
     title,
     tagline,
+    summary,
     category: override.category ?? inferCategory(title, tagline, readme ?? '', tech),
     badge: isCollection ? `${raw.children.length} sub-projects` : tech.slice(0, 3).join(' · ') || 'Project',
     featured: override.featured ?? false,
@@ -383,6 +428,8 @@ export function buildProject(raw: RawProject, override: ProjectOverride = {}, no
     tags,
     metrics,
     highlights,
+    scripts: scripts?.length ? scripts : undefined,
+    latestRelease,
     links: { github: github?.url, live: findLiveUrl(raw) },
     children: raw.children.length ? raw.children : undefined,
     readmeMarkdown: cleanMarkdown(markdownSource + contents),

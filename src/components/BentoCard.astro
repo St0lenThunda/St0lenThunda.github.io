@@ -60,51 +60,30 @@ const gridSpanClass = project.featured
       <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
         {project.title}
       </h2>
-      <p class="text-sm sm:text-base text-slate-300 font-medium mt-1">
+      <p class="text-sm sm:text-base text-slate-300 font-medium mt-1.5 line-clamp-2">
         {project.tagline}
       </p>
-      <p class="text-xs text-cyan-400/90 font-mono mt-1">
-        ⚡ {project.badge}
-      </p>
-    </div>
-
-    <!-- Architectural Highlights -->
-    <div class="space-y-2 pt-2">
-      {project.highlights.map((h) => (
-        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-          <span class="text-cyan-400 text-sm mt-0.5 leading-none">▹</span>
-          <div>
-            <strong class="text-white font-semibold">{h.title}:</strong>{' '}
-            <span class="text-slate-400">{h.description}</span>
-          </div>
-        </div>
-      ))}
     </div>
   </div>
 
-  <!-- Card Footer & Metrics Ribbon -->
-  <div class="relative z-10 mt-6 pt-6 border-t border-white/10 space-y-4">
-    <!-- Metrics Pills -->
-    <div class="grid grid-cols-3 gap-2 py-1">
-      {project.metrics.map((m) => (
-        <div class="bg-black/30 rounded-xl p-2.5 text-center border border-white/5">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400 truncate">{m.label}</div>
-          <div class="text-xs sm:text-sm font-bold font-mono text-cyan-300 truncate mt-0.5">{m.value}</div>
-        </div>
-      ))}
-    </div>
-
-    <!-- Tech Stack Tags -->
-    <div class="flex flex-wrap gap-1.5 pt-1">
-      {project.techStack.map((tech) => (
+  <!-- Card Footer & Compact Tech Preview -->
+  <div class="relative z-10 mt-6 pt-5 border-t border-white/10 space-y-4">
+    <!-- Compact Tech Stack Preview (full details live in Dossier) -->
+    <div class="flex flex-wrap gap-1.5">
+      {project.techStack.slice(0, 4).map((tech) => (
         <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/5">
           {tech}
         </span>
       ))}
+      {project.techStack.length > 4 && (
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/5">
+          +{project.techStack.length - 4} more
+        </span>
+      )}
     </div>
 
     <!-- Actions & Links (44px Minimum Touch Target Compliant) -->
-    <div class="flex items-center justify-between gap-3 pt-2">
+    <div class="flex items-center justify-between gap-3 pt-1">
       <button
         type="button"
         class="open-dossier-btn flex-1 min-h-[44px] px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500 hover:text-slate-950 hover:shadow-lg hover:shadow-cyan-500/30 active:scale-[0.98]"

@@ -1,6 +1,9 @@
 {
   "$comment": "Optional tweaks for the auto-ingest. Keys are folder names inside the Development directory. Everything not listed here is detected automatically.",
-  "exclude": [],
+  "exclude": [
+    "spiritual-gifts-backend",
+    "IOS Training"
+  ],
   "overrides": {
     "FahCues": { "accentColor": "#ff0055", "category": "Web Applications" },
     "TableRun": { "accentColor": "#06b6d4", "category": "Web Applications" },
