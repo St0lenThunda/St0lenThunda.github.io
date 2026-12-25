@@ -1,7 +1,7 @@
 # Project Status: Stolen Thunda Portfolio
 
 **Genesis Date:** 2026-11-03  
-**Current Phase:** Production Release v0.2.0 — Deployed to GitHub Pages  
+**Current Phase:** Production Release v0.2.1 — Deployed to GitHub Pages  
 **Brand Mandate:** ⚡ **ASTP - Another Stolen Thunda Product**  
 **Live Destination URL:** [https://st0lenthunda.github.io/](https://st0lenthunda.github.io/)  
 **GitHub Repository:** [St0lenThunda/St0lenThunda.github.io](https://github.com/St0lenThunda/St0lenThunda.github.io)
